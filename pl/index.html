@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deskling: lista zadań na pulpit Windows, za darmo</title>
-<meta name="description" content="Darmowa lista zadań, która stoi w rogu pulpitu Windows 11 i 10. Startuje razem z systemem, działa z klawiatury, a zadania zostają na Twoim komputerze.">
+<meta name="description" content="Darmowa lista zadań w rogu pulpitu Windows 11 i 10: przypomnienia, zadania cykliczne, minutnik skupienia, statystyki i zegar na pulpicie. Bez konta.">
 <link rel="canonical" href="https://szapiel104.github.io/deskling-site/pl/">
 <link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/">
 <link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskling">
 <meta property="og:title" content="Deskling: lista zadań, która mieszka na pulpicie Windows">
-<meta property="og:description" content="Za darmo, z obsługą z klawiatury, zawsze w tym samym rogu ekranu.">
+<meta property="og:description" content="Przypomnienia, minutnik skupienia, statystyki i zegar na pulpicie. Za darmo, bez konta.">
 <meta property="og:url" content="https://szapiel104.github.io/deskling-site/pl/">
 <meta property="og:image" content="https://szapiel104.github.io/deskling-site/img/og-pl.png">
 <meta property="og:locale" content="pl_PL">
@@ -27,13 +27,23 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Deskling",
-  "description": "Lista zadań, która stoi w rogu pulpitu Windows i startuje razem z systemem.",
+  "description": "Lista zadań, która stoi w rogu pulpitu Windows i startuje razem z systemem. Przypomnienia, zadania cykliczne, minutnik skupienia, statystyki i dodatki na pulpicie.",
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "url": "https://szapiel104.github.io/deskling-site/pl/",
   "downloadUrl": "https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl",
   "image": "https://szapiel104.github.io/deskling-site/img/icon-256.png",
   "screenshot": "https://szapiel104.github.io/deskling-site/img/pl-tasks-light.png",
+  "featureList": [
+    "Wiele list zadań w jednym widoku",
+    "Przypomnienia z powiadomieniem Windows",
+    "Zadania powtarzane codziennie, co tydzień lub co miesiąc",
+    "Widok Na dziś i szukanie we wszystkich listach",
+    "Minutnik skupienia i statystyki czasu pracy",
+    "Zegar, szybkie linki i odliczanie na pulpicie",
+    "Kosz z przywracaniem przez 30 dni",
+    "Pełna obsługa z klawiatury"
+  ],
   "inLanguage": ["pl", "en"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
   "publisher": { "@type": "Organization", "name": "SuroCrave", "email": "szapiel104@gmail.com" }
@@ -49,8 +59,9 @@
       <svg class="critter" viewBox="0 0 48 40" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="10"/><circle cx="18" cy="24" r="2.5" class="eye"/><circle cx="30" cy="24" r="2.5" class="eye"/><path d="M14 12 L11 4 M34 12 L37 4"/></svg>
       Deskling
     </a>
-    <nav aria-label="Główne">
+    <nav aria-label="Główna">
       <a class="hide-sm" href="#funkcje">Funkcje</a>
+      <a class="hide-sm" href="#dodatki">Dodatki</a>
       <a class="hide-sm" href="#pytania">Pytania</a>
       <a href="../" hreflang="en" lang="en">English</a>
       <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo</a>
@@ -63,9 +74,9 @@
     <div class="wrap">
       <div>
         <h1>Lista zadań, która mieszka na pulpicie Windows</h1>
-        <p class="lead">Deskling stoi w&nbsp;prawym górnym rogu ekranu i&nbsp;włącza się razem z&nbsp;komputerem. Wpisujesz zadanie, naciskasz Enter i&nbsp;wracasz do pracy. Rano lista dalej czeka tam, gdzie ją zostawiłeś.</p>
-        <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo z&nbsp;Microsoft Store</a>
-        <p class="facts">Za darmo · Windows 11 i&nbsp;10 · Bez konta i&nbsp;logowania</p>
+        <p class="lead">Deskling startuje razem z Windowsem i staje w rogu ekranu. Wpisujesz zadanie, naciskasz Enter i wracasz do pracy. Przypomni o terminie, policzy czas pracy i nie zniknie pod oknami.</p>
+        <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo z Microsoft Store</a>
+        <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
       </div>
       <div class="desk" role="img" aria-label="Pulpit Windows z listą zadań Deskling w prawym górnym rogu">
         <img class="win" src="../img/pl-tasks-light.png" width="320" height="480" alt="">
@@ -77,122 +88,222 @@
   <section id="funkcje">
     <div class="wrap split">
       <div class="prose">
-        <h2>Zawsze w&nbsp;tym samym rogu ekranu</h2>
-        <p>Większość list zadań siedzi w&nbsp;karcie przeglądarki albo w&nbsp;oknie, którego trzeba najpierw poszukać. Deskling startuje z&nbsp;Windowsem i&nbsp;od razu staje w&nbsp;prawym górnym rogu głównego monitora. Pasek zadań mu nie przeszkadza, nawet jeśli trzymasz go u&nbsp;góry albo z&nbsp;boku.</p>
-        <p>Przesuniesz okno, a&nbsp;Deskling zapamięta nowe miejsce. Przy drugim monitorze zapamięta osobną pozycję dla tego układu. Gdy monitor odłączysz, lista wróci na widoczną część ekranu i&nbsp;nie zgubi się poza nim.</p>
-        <h3>Ty decydujesz, jak stoi na ekranie</h3>
+        <h2>Zawsze w tym samym rogu</h2>
+        <p>Większość list zadań siedzi w karcie przeglądarki albo w oknie, które trzeba najpierw odszukać. Deskling uruchamia się razem z Windowsem i od razu staje w prawym górnym rogu głównego monitora, obok paska zadań, gdziekolwiek go trzymasz.</p>
+        <p>Przeciągnięte okno zapamiętuje miejsce i rozmiar. Przy dwóch monitorach pamięta osobne położenie dla każdego układu, a gdy odłączysz drugi ekran, wraca w widoczne miejsce, zamiast zgubić się poza nim.</p>
+        <h3>Na pulpicie, normalnie albo na wierzchu</h3>
         <ul class="plain">
           <li><strong>Na pulpicie.</strong> Pod innymi oknami, jak część tapety.</li>
-          <li><strong>Normalnie.</strong> Jak każde inne okno.</li>
-          <li><strong>Zawsze na wierzchu.</strong> Widać ją nad wszystkim, co otworzysz.</li>
+          <li><strong>Normalnie.</strong> Zachowuje się jak każde inne okno.</li>
+          <li><strong>Zawsze na wierzchu.</strong> Widać je nad wszystkim, co otworzysz.</li>
         </ul>
+        <p>Przycisk w pasku okna przełącza małe okno w rogu na duże, z listami ułożonymi obok siebie. Drugie kliknięcie wraca do małego, dokładnie w poprzednie miejsce.</p>
       </div>
       <img class="shot" src="../img/pl-layers.png" width="320" height="480" loading="lazy"
-           alt="Deskling z otwartym menu okna: na pulpicie, normalnie albo zawsze na wierzchu">
+           alt="Menu okna Desklinga: położenie na pulpicie, normalnie albo zawsze na wierzchu, wielkość tekstu i dodatki">
     </div>
   </section>
 
-  <section class="alt" id="klawiatura">
+  <section class="alt" id="listy">
     <div class="wrap">
-      <h2>Do obsługi z&nbsp;klawiatury</h2>
-      <p class="prose">Ręce i&nbsp;tak trzymasz na klawiaturze, więc każda czynność ma swój klawisz. Myszka jest opcjonalna.</p>
-      <dl class="keys">
-        <div><dt>Dodaj zadanie</dt><dd><kbd>Enter</kbd></dd></div>
-        <div><dt>Wyczyść wpisany tekst</dt><dd><kbd>Esc</kbd></dd></div>
-        <div><dt>Przejdź między zadaniami</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd></div>
-        <div><dt>Odhacz zadanie</dt><dd><kbd>Spacja</kbd></dd></div>
-        <div><dt>Edytuj zadanie</dt><dd><kbd>F2</kbd></dd></div>
-        <div><dt>Usuń zadanie</dt><dd><kbd>Delete</kbd></dd></div>
-        <div><dt>Cofnij usunięcie</dt><dd><kbd>Ctrl</kbd> + <kbd>Z</kbd></dd></div>
-        <div><dt>Przesuń zadanie wyżej lub niżej</dt><dd><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dd></div>
-      </dl>
+      <div class="prose">
+        <h2>Wszystkie listy naraz, każda w swojej karcie</h2>
+        <p>Praca, dom, zakupy i projekty stoją jedna pod drugą. Każda lista ma własną kartę z licznikiem „2 z 6 zrobione” i może mieć ikonkę emoji. Listę, której teraz nie potrzebujesz, zwijasz jednym kliknięciem.</p>
+        <p>Zadania przeciągasz myszą, także z listy na listę. Odhaczone zjeżdżają na dół, a miotełka przy liczniku czyści zrobione z jednej listy. Ta w pasku okna sprząta wszystkie naraz, a Ctrl+Z cofa porządki.</p>
+      </div>
+      <img class="wide" src="../img/pl-big.png" width="760" height="420" loading="lazy"
+           alt="Duże okno Desklinga z listą Praca: zaległe zadanie, termin na jutro i zadanie powtarzane co tydzień">
     </div>
   </section>
 
-  <section id="listy">
+  <section id="przypomnienia">
     <div class="wrap split flip">
       <div class="prose">
-        <h2>Osobne listy na pracę, dom i&nbsp;zakupy</h2>
-        <p>Klikasz nazwę listy i&nbsp;przełączasz się na inną. Każda lista ma swoje zadania, a&nbsp;w&nbsp;nagłówku widać postęp, np. „2 z&nbsp;6 zrobione”.</p>
-        <p>Odhaczone zadania zjeżdżają na dół, więc to, co jeszcze otwarte, masz zawsze na górze. Gdy lista się wydłuży, jednym przyciskiem czyścisz wszystko, co zrobione.</p>
+        <h2>Przypomnienia, które przychodzą na czas</h2>
+        <p>Kliknij zegar przy zadaniu albo naciśnij F4, wybierz dzień i godzinę. O tej porze Windows pokaże powiadomienie, także wtedy, gdy okno Desklinga jest schowane w zasobniku. Jeśli komputer był wyłączony, przypomnienie przyjdzie po jego włączeniu.</p>
+        <p>Szybkie przyciski ustawiają termin „za godzinę”, „jutro rano” albo „za tydzień”. Zaległe zadania dostają czerwony znak i słowo „Zaległe”, więc nie giną wśród reszty.</p>
+        <h3>Zadania, które wracają same</h3>
+        <p>Raport w każdy piątek, faktury co miesiąc, podlewanie kwiatów co tydzień. Odhaczasz zadanie, a następne czeka już z nową datą. Cofnięcie odhaczenia zabiera je z powrotem.</p>
       </div>
-      <img class="shot" src="../img/pl-lists.png" width="320" height="480" loading="lazy"
-           alt="Menu list w Desklingu: Praca, Dom i Zakupy oraz opcje dodania, zmiany nazwy i usunięcia listy">
+      <img class="shot" src="../img/pl-reminder.png" width="320" height="480" loading="lazy"
+           alt="Okienko przypomnienia: przyciski Za godzinę, Jutro rano, Za tydzień, pola dnia i godziny oraz powtarzanie">
     </div>
   </section>
 
-  <section class="alt" id="motywy">
+  <section class="alt" id="na-dzis">
     <div class="wrap split">
       <div class="prose">
-        <h2>Jasny lub ciemny, po polsku lub po angielsku</h2>
-        <p>Na start Deskling robi to, co Windows. Masz w&nbsp;systemie tryb ciemny, to lista też jest ciemna. Windows mówi po polsku, więc Deskling również. Na komputerach w&nbsp;innych językach wybiera angielski.</p>
-        <p>Motyw i&nbsp;język zmienisz w&nbsp;każdej chwili w&nbsp;ustawieniach, pod ikoną koła zębatego.</p>
+        <h2>Co na dziś, ze wszystkich list</h2>
+        <p>Przełącznik „Na dziś” nad listami pokazuje tylko zaległe zadania i te z dzisiejszym terminem. Dołożysz do nich każde inne zadanie: wystarczy kliknąć słoneczko na jego belce.</p>
+        <p>Lupka albo Ctrl+F szuka we wszystkich listach naraz, także w zwiniętych. Polskie znaki nie mają znaczenia, więc „faktura” znajdziesz, wpisując „fakt”.</p>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/pl-today.png" width="320" height="480" loading="lazy" alt="Widok Na dziś: zaległe zadanie i dwa zadania oznaczone słoneczkiem z list Praca i Dom">
+        <img class="shot" src="../img/pl-search.png" width="320" height="480" loading="lazy" alt="Szukanie: po wpisaniu fakt zostaje zadanie Faktura dla klienta">
+      </div>
+    </div>
+  </section>
+
+  <section id="skupienie">
+    <div class="wrap split flip">
+      <div class="prose">
+        <h2>Minutnik skupienia i statystyki czasu</h2>
+        <p>Wybierasz zadanie z listy i włączasz minutnik. Pracujesz 15, 25, 45 albo 60 minut, potem robisz przerwę na 5, 10 albo 15. Koniec rundy ogłasza powiadomienie Windows i krótki dźwięk, a licznik pokazuje, ile rund masz za sobą dziś.</p>
+        <p>Minutnik ma trzy tarcze do wyboru: pierścień, kreski albo same cyfry. Stoi w osobnym okienku, które może zostać na wierzchu, kiedy pracujesz w innych programach.</p>
+        <h3>Gdzie naprawdę idzie czas</h3>
+        <p>Każda runda trafia do statystyk. Widzisz łączny czas dziś, w tym tygodniu i w tym miesiącu, wykres dzień po dniu oraz zadania i listy, nad którymi siedziałeś najdłużej.</p>
+      </div>
+      <div class="pair">
+        <img class="shot widget" src="../img/pl-focus.png" width="240" height="330" loading="lazy" alt="Minutnik skupienia: zostało 14:32, zadanie Przygotować slajdy na poniedziałek, dziś 2 rundy">
+        <img class="shot" src="../img/pl-stats.png" width="320" height="480" loading="lazy" alt="Statystyki tygodnia: 7 godzin 30 minut, 18 rund skupienia i wykres dzień po dniu">
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="dodatki">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Dodatki na pulpicie</h2>
+        <p>Obok listy zadań możesz postawić małe okienka, które pomagają w pracy. Każde włączasz osobno w menu „Dodatki na pulpicie”, ustawiasz w dowolnym miejscu ekranu, a pineską decydujesz, czy stoi pod oknami, czy zawsze na wierzchu.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="../img/pl-clock.png" width="200" height="200" loading="lazy" alt="Zegar na pulpicie z klasyczną tarczą">
+          <figcaption><strong>Zegar.</strong> Trzy tarcze: klasyczna, z kreskami albo cyfrowa z datą.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/pl-links.png" width="280" height="240" loading="lazy" alt="Szybkie linki: Poczta, Projekty, Faktury 2026 i Kalendarz">
+          <figcaption><strong>Szybkie linki.</strong> Strony, programy, pliki i foldery pod jednym kliknięciem, z ikonami z Windowsa.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/pl-countdown.png" width="240" height="220" loading="lazy" alt="Odliczanie: Raport tygodniowy za 3 dni, Urodziny Ani za 5 dni, Urlop za 12 dni">
+          <figcaption><strong>Odliczanie.</strong> „Urlop za 12 dni” albo dni do terminu zadania z listy.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/pl-clock-digital.png" width="200" height="200" loading="lazy" alt="Zegar cyfrowy z datą w ciemnym motywie">
+          <figcaption><strong>Jasny lub ciemny.</strong> Dodatki biorą motyw i kolor akcentu z ustawień Desklinga.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="klawiatura">
+    <div class="wrap">
+      <h2>Wygodnie z klawiatury</h2>
+      <p class="prose">Ręce masz na klawiaturze, więc każda czynność ma swój klawisz. Mysz jest opcjonalna.</p>
+      <dl class="keys">
+        <div><dt>Pokaż Desklinga z każdego miejsca</dt><dd><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></dd></div>
+        <div><dt>Dodaj zadanie</dt><dd><kbd>Enter</kbd></dd></div>
+        <div><dt>Odhacz zadanie</dt><dd><kbd>Spacja</kbd></dd></div>
+        <div><dt>Popraw zadanie</dt><dd><kbd>F2</kbd></dd></div>
+        <div><dt>Ustaw przypomnienie</dt><dd><kbd>F4</kbd></dd></div>
+        <div><dt>Usuń zadanie</dt><dd><kbd>Delete</kbd></dd></div>
+        <div><dt>Cofnij</dt><dd><kbd>Ctrl</kbd> + <kbd>Z</kbd></dd></div>
+        <div><dt>Przesuń wyżej lub niżej</dt><dd><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+        <div><dt>Szukaj we wszystkich listach</dt><dd><kbd>Ctrl</kbd> + <kbd>F</kbd></dd></div>
+        <div><dt>Większy lub mniejszy tekst</dt><dd><kbd>Ctrl</kbd> + <kbd>+</kbd> <kbd>−</kbd></dd></div>
+      </dl>
+      <p class="note">Skrót, który wywołuje Desklinga, zmienisz w ustawieniach. Jeśli wybrana kombinacja jest zajęta przez inny program, aplikacja od razu to powie.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="wyglad">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Wygląda jak Windows, ustawisz po swojemu</h2>
+        <p>Deskling bierze z Windowsa jasny albo ciemny motyw, kolor akcentu i język. Każde z tych ustawień możesz zmienić pod kołem zębatym.</p>
+        <ul class="plain">
+          <li><strong>Wielkość tekstu</strong> od 85 do 200%, z plusem i minusem albo przez Ctrl i kółko myszy.</li>
+          <li><strong>Dyktowanie.</strong> Mikrofon przy polu „Dodaj zadanie” włącza dyktowanie Windowsa, a mikrofon wybierasz w ustawieniach Desklinga.</li>
+          <li><strong>Emoji</strong> w zadaniach i jako ikonki list, z panelu emoji Windowsa.</li>
+          <li><strong>Przezroczystość tła</strong> od 70 do 100% i zwijanie okna do samego paska.</li>
+        </ul>
       </div>
       <div class="pair">
         <img class="shot" src="../img/pl-tasks-dark.png" width="320" height="480" loading="lazy" alt="Deskling w ciemnym motywie">
-        <img class="shot" src="../img/pl-settings.png" width="320" height="480" loading="lazy" alt="Ustawienia Desklinga: motyw, język i opcje zadań">
+        <img class="shot" src="../img/pl-settings.png" width="320" height="480" loading="lazy" alt="Ustawienia Desklinga: motyw, wielkość tekstu i przezroczystość">
       </div>
     </div>
   </section>
 
-  <section id="prywatnosc">
+  <section id="kosz">
+    <div class="wrap split flip">
+      <div class="prose">
+        <h2>Usunięte zadanie da się odzyskać</h2>
+        <p>Pomyłkę z ostatniej chwili cofasz przez Ctrl+Z albo przycisk „Cofnij” na pasku, który pojawia się na 5 sekund. Starsze usunięte zadania czekają w koszu przez 30 dni, pogrupowane według list, z których pochodzą. Jednym kliknięciem wracają na swoje miejsce.</p>
+        <p>Całe listy zapiszesz też do pliku i wczytasz z powrotem, na przykład przed reinstalacją systemu. Import dokłada listy do tych, które już masz, zamiast je nadpisywać.</p>
+      </div>
+      <img class="shot" src="../img/pl-trash.png" width="320" height="480" loading="lazy"
+           alt="Kosz z zadaniami pogrupowanymi według list Praca i Dom, z informacją, za ile dni znikną">
+    </div>
+  </section>
+
+  <section class="alt" id="prywatnosc">
     <div class="wrap prose">
-      <h2>Zadania zostają na Twoim komputerze</h2>
-      <p>Deskling nie ma konta, chmury ani śledzenia i&nbsp;niczego nie wysyła do internetu. Każda zmiana od razu zapisuje się w&nbsp;pliku w&nbsp;folderze aplikacji na Twoim komputerze, więc lista przetrwa restart.</p>
+      <h2>Twoje zadania zostają na Twoim komputerze</h2>
+      <p>Deskling nie ma konta, chmury ani śledzenia i niczego nie wysyła przez internet. Każda zmiana od razu trafia do pliku w folderze aplikacji na Twoim komputerze, więc lista przetrwa restart.</p>
       <p><a href="../privacy.html">Przeczytaj politykę prywatności</a></p>
     </div>
   </section>
 
-  <section class="alt" id="cena">
+  <section id="cena">
     <div class="wrap prose">
-      <h2>Za darmo, a&nbsp;w&nbsp;becie z&nbsp;odblokowanymi wszystkimi funkcjami</h2>
-      <p>Deskling jest bezpłatny w&nbsp;Microsoft Store i&nbsp;nie ma reklam. Później pojawi się Deskling Pro, niewielka roczna subskrypcja z&nbsp;dodatkami, takimi jak przypomnienia i&nbsp;zadania cykliczne.</p>
-      <p>Dopóki trwa beta, wszystkie istniejące funkcje są odblokowane dla każdego, także wiele list. Gdy Pro wystartuje, podstawa zostanie darmowa: dodawanie, odhaczanie, edycja i&nbsp;kolejność zadań, jasny i&nbsp;ciemny motyw oraz start z&nbsp;Windowsem.</p>
+      <h2>Za darmo, w becie wszystko odblokowane</h2>
+      <p>Deskling jest w Microsoft Store za darmo i bez reklam. Później pojawi się Deskling Pro, niewielka roczna subskrypcja za mniej więcej tyle, co jedna kawa.</p>
+      <p>Dopóki Deskling jest w becie, każda funkcja jest dostępna dla wszystkich, także te, które później trafią do Pro: wiele list, przypomnienia, zadania cykliczne, minutnik i dodatki na pulpicie. Po wejściu Pro podstawa zostaje darmowa: dodawanie, odhaczanie, edycja i kolejność zadań, jasny i ciemny motyw oraz start z Windowsem.</p>
     </div>
   </section>
 
-  <section id="plany">
+  <section class="alt" id="plany">
     <div class="wrap">
-      <h2>Co dalej w&nbsp;Desklingu</h2>
-      <p class="prose">Deskling to pierwszy z&nbsp;rodziny małych narzędzi na pulpit, które będą działać w&nbsp;jednej aplikacji. W&nbsp;kolejnych aktualizacjach planujemy:</p>
+      <h2>Co dalej</h2>
+      <p class="prose">Deskling to pierwszy z rodziny małych narzędzi na pulpit, które działają w jednej aplikacji. Nowe rzeczy przychodzą w aktualizacjach ze Store mniej więcej co tydzień lub dwa.</p>
       <div class="road">
-        <div><h3>Przypomnienia</h3><p>Powiadomienie Windows o&nbsp;godzinie, którą ustawisz przy zadaniu.</p></div>
-        <div><h3>Zadania cykliczne</h3><p>Codzienne, cotygodniowe albo comiesięczne zadania, które wracają same.</p></div>
-        <div><h3>Kolejne desklingi</h3><p>Szybka notatka, odliczanie do terminu, zegar dla innych stref czasowych i&nbsp;szybkie linki.</p></div>
+        <div><h3>Karteczka na pulpicie</h3><p>Piszesz i samo się zapisuje. Kilka kolorów, dowolne miejsce na ekranie.</p></div>
+        <div><h3>Kolejne desklingi</h3><p>Następne małe okienka do pracy, w tej samej aplikacji i z tymi samymi ustawieniami.</p></div>
+        <div><h3>Deskling Pro</h3><p>Jedna subskrypcja na wszystkie obecne i przyszłe desklingi, kupowana przez Microsoft Store.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="alt" id="pytania">
+  <section id="pytania">
     <div class="wrap prose">
       <h2>Najczęstsze pytania</h2>
       <details>
-        <summary>Czy Deskling naprawdę jest darmowy?</summary>
-        <p>Tak. Pobierasz go z&nbsp;Microsoft Store bez opłat, bez reklam i&nbsp;bez okresu próbnego, który się kończy. W&nbsp;czasie bety odblokowane są nawet planowane funkcje Pro.</p>
+        <summary>Czy Deskling jest naprawdę darmowy?</summary>
+        <p>Tak. Pobierasz go z Microsoft Store bez opłat, nie ma reklam ani okresu próbnego, który się kończy. W becie działają nawet funkcje planowane do Pro.</p>
       </details>
       <details>
         <summary>Na jakim Windowsie działa?</summary>
-        <p>Na Windows 11 i&nbsp;Windows 10 (od wersji 1903) na komputerach 64-bitowych.</p>
+        <p>Na Windows 11 i Windows 10 (wersja 1903 lub nowsza), na komputerach 64-bitowych.</p>
       </details>
       <details>
         <summary>Czym różni się od Karteczek samoprzylepnych?</summary>
-        <p>Karteczki samoprzylepne służą do luźnych notatek. Deskling służy do zadań: każda linijka ma pole do odhaczenia, nagłówek liczy, ile jest zrobione, każda czynność ma skrót klawiszowy, a&nbsp;lista zawsze stoi w&nbsp;tym samym rogu ekranu.</p>
+        <p>Karteczki służą do swobodnych notatek. Deskling jest zrobiony do zadań: każda linia ma kwadracik do odhaczenia, zadanie może mieć termin z powiadomieniem i powtarzać się, a minutnik liczy czas pracy nad nim. Lista zawsze stoi w tym samym miejscu ekranu.</p>
       </details>
       <details>
-        <summary>Czy potrzebuje internetu albo konta?</summary>
-        <p>Nie. Deskling działa w&nbsp;pełni offline i&nbsp;nigdy nie prosi o&nbsp;logowanie.</p>
+        <summary>Czy przypomnienia działają, gdy okno jest zamknięte?</summary>
+        <p>Tak, jeśli Deskling działa w tle. Krzyżyk w pasku chowa okno do zasobnika obok zegara, a przypomnienia i minutnik działają dalej. Całkowicie zamykasz aplikację z menu ikony w zasobniku.</p>
       </details>
       <details>
-        <summary>Jak wyłączyć uruchamianie z&nbsp;Windowsem?</summary>
-        <p>Otwórz Menedżer zadań, przejdź do „Aplikacje autostartu”, zaznacz Deskling i&nbsp;wybierz „Wyłącz”. Przełącznik w&nbsp;ustawieniach samego Desklinga dojdzie w&nbsp;jednej z&nbsp;aktualizacji.</p>
+        <summary>Czy potrzebuję internetu albo konta?</summary>
+        <p>Nie. Deskling działa w pełni offline i nigdy nie prosi o logowanie.</p>
+      </details>
+      <details>
+        <summary>Jak wyłączyć start z Windowsem?</summary>
+        <p>W ustawieniach Desklinga, w grupie „Ogólne”, jest przełącznik „Uruchamiaj razem z Windowsem”. Pokazuje prawdziwy stan, więc zgadza się z tym, co widzisz w Menedżerze zadań na karcie Aplikacje autostartu.</p>
       </details>
       <details>
         <summary>Gdzie zapisują się moje zadania?</summary>
-        <p>W&nbsp;folderze danych aplikacji w&nbsp;Twoim profilu Windows. Odinstalowanie Desklinga usuwa też ten folder, a&nbsp;razem z&nbsp;nim zadania.</p>
+        <p>W folderze danych aplikacji w Twoim profilu Windows. Odinstalowanie Desklinga usuwa też ten folder, więc przed reinstalacją zapisz listy do pliku z menu „Więcej”.</p>
+      </details>
+      <details>
+        <summary>Jak dostać nową wersję?</summary>
+        <p>Microsoft Store aktualizuje Desklinga sam. Numer wersji i informację, czy masz wersję ze sklepu, znajdziesz w stopce pod listami.</p>
       </details>
       <details>
         <summary>Kto robi Desklinga?</summary>
-        <p>SuroCrave, mały niezależny wydawca z&nbsp;Polski. Pytania, błędy i&nbsp;pomysły śmiało wysyłaj na <a href="mailto:szapiel104@gmail.com">szapiel104@gmail.com</a>.</p>
+        <p>SuroCrave, mały niezależny wydawca z Polski. Pytania, błędy i pomysły chętnie przyjmujemy pod adresem <a href="mailto:szapiel104@gmail.com">szapiel104@gmail.com</a>.</p>
       </details>
     </div>
   </section>
@@ -200,8 +311,8 @@
   <section class="cta">
     <div class="wrap">
       <h2>Postaw zadania tam, gdzie je widać</h2>
-      <p class="lead">Za darmo z&nbsp;Microsoft Store, gotowe w&nbsp;minutę.</p>
-      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo z&nbsp;Microsoft Store</a>
+      <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
+      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo z Microsoft Store</a>
     </div>
   </section>
 </main>
@@ -211,6 +322,7 @@
     <span>© 2026 SuroCrave</span>
     <a href="../privacy.html">Polityka prywatności</a>
     <a href="mailto:szapiel104@gmail.com">Kontakt</a>
+    <a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Deskling w Microsoft Store</a>
     <a href="../" hreflang="en" lang="en">English version</a>
   </div>
 </footer>

@@ -83,6 +83,16 @@ h3 { font-size: 1.15rem; margin: 28px 0 6px; }
 .pair { display: flex; gap: 20px; justify-content: center; }
 .pair .shot { width: 260px; }
 p { margin: 0 0 16px; }
+.pair .shot.widget { width: 200px; align-self: center; }
+.wide { width: 760px; max-width: 100%; margin: 40px auto 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.18)); }
+.note { color: var(--muted); font-size: 16px; margin-top: 24px; }
+
+/* desktop widgets: each one at its real size, on a strip of desktop */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 40px; align-items: start; }
+.gallery figure { margin: 0; }
+.gallery figure > img { margin: 0 auto 18px; border-radius: 8px; box-shadow: 0 12px 28px -12px rgba(0,0,0,.35); }
+.gallery figcaption { font-size: 16px; color: var(--muted); }
+.gallery figcaption strong { color: var(--fg); }
 .prose { max-width: 40em; }
 
 ul.plain { padding: 0; margin: 20px 0 0; list-style: none; }
@@ -131,10 +141,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
   .hero .wrap { padding-top: 40px; padding-bottom: 56px; }
   section { padding: 64px 0; }
   .keys, .road { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .top nav a.hide-sm { display: none; }
 }
 @media (max-width: 520px) {
   .pair .shot { width: 46%; }
+  .pair .shot.widget { width: 40%; }
+  .gallery { gap: 24px 16px; }
   .top .wrap { gap: 12px; }
   .top nav { gap: 14px; }
   .top nav a.btn-small { padding: 0 12px; font-size: 15px; }
