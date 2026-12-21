@@ -56,13 +56,14 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Deskling, strona główna">
-      <svg class="critter" viewBox="0 0 48 40" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="10"/><circle cx="18" cy="24" r="2.5" class="eye"/><circle cx="30" cy="24" r="2.5" class="eye"/><path d="M14 12 L11 4 M34 12 L37 4"/></svg>
+      <svg class="mark" viewBox="0 0 88 92" aria-hidden="true"><path d="M7 0h29c17 0 33 10 41 27H0V7a7 7 0 0 1 7-7z"/><path d="M0 32.5h79.5a46 46 0 0 1 0 27H0z"/><path d="M0 65h77c-8 17-24 27-41 27H7a7 7 0 0 1-7-7z"/></svg>
       Deskling
     </a>
     <nav aria-label="Główna">
       <a class="hide-sm" href="#funkcje">Funkcje</a>
       <a class="hide-sm" href="#dodatki">Dodatki</a>
       <a class="hide-sm" href="#pytania">Pytania</a>
+      <a class="hide-sm" href="co-nowego.html">Co nowego</a>
       <a href="../" hreflang="en" lang="en">English</a>
       <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo</a>
     </nav>
@@ -187,7 +188,41 @@
     </div>
   </section>
 
-  <section id="klawiatura">
+  <section id="nowosci">
+    <div class="wrap">
+      <div class="prose">
+        <p class="soon">Następna wersja, wkrótce w Microsoft Store</p>
+        <h2>Pasek na górze ekranu, kalendarz i karteczki</h2>
+        <p>Jeśli wolisz czysty pulpit, włącz w ustawieniach pasek na górze ekranu. Klikasz ikonkę i wysuwa się lista, kalendarz albo minutnik. Klikasz obok i okno znika. Pasek ma własne miejsce, więc inne programy zaczynają się pod nim.</p>
+        <p>Po lewej stoją Twoje szybkie linki. Pasek bierze kolor z paska zadań Windows albo z palety i może być przezroczysty.</p>
+      </div>
+      <div class="dropdown" role="img" aria-label="Pasek na górze ekranu z szybkimi linkami po lewej i ikonkami po prawej, a pod nim wysunięty kalendarz">
+        <img src="../img/pl-topbar.png" width="1100" height="32" loading="lazy" alt="">
+        <img src="../img/pl-calendar.png" width="290" height="430" loading="lazy" alt="">
+      </div>
+      <div class="fresh">
+        <figure>
+          <img src="../img/pl-calendar-year.png" width="290" height="430" loading="lazy" alt="Kalendarz Desklinga w widoku całego roku">
+          <figcaption><strong>Kalendarz.</strong> Terminy zadań i odliczania w widoku dnia, miesiąca albo roku. Zadanie dopiszesz, odhaczysz i poprawisz bez otwierania listy.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/pl-note.png" width="240" height="220" loading="lazy" alt="Żółta karteczka z listą rzeczy do zabrania">
+          <figcaption><strong>Karteczki.</strong> Piszesz i samo się zapisuje. Pięć kolorów, dowolne miejsce, pineska na wierzch.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/pl-priority.png" width="320" height="480" loading="lazy" alt="Lista Praca z kolorowymi chorągiewkami ważności przy zadaniach">
+          <figcaption><strong>Ważność zadań.</strong> Pilne, Ważne albo Kiedyś, także klawiszami 1, 2 i 3. Listę ułożysz od najpilniejszych.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/pl-colors.png" width="320" height="480" loading="lazy" alt="Ustawienia: motyw i paleta koloru wiodącego">
+          <figcaption><strong>Twój kolor.</strong> Kolor wiodący z Windowsa, z palety albo dowolny. Zbyt jasny Deskling przyciemni, żeby tekst dało się przeczytać.</figcaption>
+        </figure>
+      </div>
+      <p class="note"><a href="co-nowego.html">Zobacz wszystkie zmiany od pierwszej wersji</a></p>
+    </div>
+  </section>
+
+  <section class="alt" id="klawiatura">
     <div class="wrap">
       <h2>Wygodnie z klawiatury</h2>
       <p class="prose">Ręce masz na klawiaturze, więc każda czynność ma swój klawisz. Mysz jest opcjonalna.</p>
@@ -207,7 +242,7 @@
     </div>
   </section>
 
-  <section class="alt" id="wyglad">
+  <section id="wyglad">
     <div class="wrap split">
       <div class="prose">
         <h2>Wygląda jak Windows, ustawisz po swojemu</h2>
@@ -226,7 +261,7 @@
     </div>
   </section>
 
-  <section id="kosz">
+  <section class="alt" id="kosz">
     <div class="wrap split flip">
       <div class="prose">
         <h2>Usunięte zadanie da się odzyskać</h2>
@@ -238,7 +273,7 @@
     </div>
   </section>
 
-  <section class="alt" id="prywatnosc">
+  <section id="prywatnosc">
     <div class="wrap prose">
       <h2>Twoje zadania zostają na Twoim komputerze</h2>
       <p>Deskling nie ma konta, chmury ani śledzenia i niczego nie wysyła przez internet. Każda zmiana od razu trafia do pliku w folderze aplikacji na Twoim komputerze, więc lista przetrwa restart.</p>
@@ -246,7 +281,7 @@
     </div>
   </section>
 
-  <section id="cena">
+  <section class="alt" id="cena">
     <div class="wrap prose">
       <h2>Za darmo, w becie wszystko odblokowane</h2>
       <p>Deskling jest w Microsoft Store za darmo i bez reklam. Później pojawi się Deskling Pro, niewielka roczna subskrypcja za mniej więcej tyle, co jedna kawa.</p>
@@ -254,19 +289,19 @@
     </div>
   </section>
 
-  <section class="alt" id="plany">
+  <section id="plany">
     <div class="wrap">
       <h2>Co dalej</h2>
       <p class="prose">Deskling to pierwszy z rodziny małych narzędzi na pulpit, które działają w jednej aplikacji. Nowe rzeczy przychodzą w aktualizacjach ze Store mniej więcej co tydzień lub dwa.</p>
       <div class="road">
-        <div><h3>Karteczka na pulpicie</h3><p>Piszesz i samo się zapisuje. Kilka kolorów, dowolne miejsce na ekranie.</p></div>
+        <div><h3>Następna wersja</h3><p>Pasek na górze ekranu, kalendarz, karteczki i ważność zadań. Pracujemy nad nią teraz.</p></div>
         <div><h3>Kolejne desklingi</h3><p>Następne małe okienka do pracy, w tej samej aplikacji i z tymi samymi ustawieniami.</p></div>
         <div><h3>Deskling Pro</h3><p>Jedna subskrypcja na wszystkie obecne i przyszłe desklingi, kupowana przez Microsoft Store.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="pytania">
+  <section class="alt" id="pytania">
     <div class="wrap prose">
       <h2>Najczęstsze pytania</h2>
       <details>
@@ -290,6 +325,10 @@
         <p>Nie. Deskling działa w pełni offline i nigdy nie prosi o logowanie.</p>
       </details>
       <details>
+        <summary>Czy przeniosę zadania z Microsoft To Do?</summary>
+        <p>Tak, od następnej wersji. Deskling wczyta plik JSON albo CSV z listami, terminami, gwiazdkami i krokami.</p>
+      </details>
+      <details>
         <summary>Jak wyłączyć start z Windowsem?</summary>
         <p>W ustawieniach Desklinga, w grupie „Ogólne”, jest przełącznik „Uruchamiaj razem z Windowsem”. Pokazuje prawdziwy stan, więc zgadza się z tym, co widzisz w Menedżerze zadań na karcie Aplikacje autostartu.</p>
       </details>
@@ -299,7 +338,7 @@
       </details>
       <details>
         <summary>Jak dostać nową wersję?</summary>
-        <p>Microsoft Store aktualizuje Desklinga sam. Numer wersji i informację, czy masz wersję ze sklepu, znajdziesz w stopce pod listami.</p>
+        <p>Microsoft Store aktualizuje Desklinga sam. Numer wersji i informację, czy masz wersję ze sklepu, znajdziesz na dole ustawień. Co się zmieniło, opisujemy na stronie <a href="co-nowego.html">Co nowego</a>.</p>
       </details>
       <details>
         <summary>Kto robi Desklinga?</summary>
@@ -319,11 +358,13 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 SuroCrave</span>
+    <span>© 2026 SuroCrave, Michał Szapiel</span>
     <a href="../privacy.html">Polityka prywatności</a>
+    <a href="co-nowego.html">Co nowego</a>
     <a href="mailto:szapiel104@gmail.com">Kontakt</a>
     <a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Deskling w Microsoft Store</a>
     <a href="../" hreflang="en" lang="en">English version</a>
+    <p class="marks">Microsoft i Windows to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p>
   </div>
 </footer>
 </body>
