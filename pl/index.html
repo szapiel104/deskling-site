@@ -21,14 +21,28 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/icon-256.png">
-<link rel="stylesheet" href="../style.css?v=365b83ea">
+<link rel="stylesheet" href="../style.css?v=9340756b">
 <script>document.documentElement.classList.add("js")</script>
-<script src="../site.js?v=493563e7" defer></script>
+<script src="../site.js?v=2c44d6d4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Deskling","description":"Darmowa lista zadań w rogu pulpitu Windows 11 i 10: przypomnienia, zadania cykliczne, minutnik skupienia, statystyki i zegar na pulpicie. Bez konta.","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10, Windows 11","url":"https://szapiel104.github.io/deskling-site/pl/","downloadUrl":"https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl","image":"https://szapiel104.github.io/deskling-site/img/icon-256.png","screenshot":"https://szapiel104.github.io/deskling-site/img/pl-tasks-light.png","featureList":["Praca, dom i zakupy jedna pod drugą. Zwijasz to, czego teraz nie potrzebujesz.","Powiadomienie Windows o czasie i zadania, które wracają co dzień, co tydzień lub co miesiąc.","Runda pracy nad jednym zadaniem, potem przerwa. Statystyki pokażą, na co poszedł tydzień.","Zegar, szybkie linki, odliczanie dni, a wkrótce kalendarz i karteczki.","Pod oknami, normalnie albo na wierzchu. Jasny lub ciemny motyw i tekst do 200%."],"inLanguage":["pl","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"publisher":{"@type":"Organization","name":"SuroCrave","email":"szapiel104@gmail.com"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
 
+<div class="cookies" role="region" aria-label="Zgoda na ciasteczka" hidden>
+  <h2 tabindex="-1">Ciasteczka: Ty decydujesz</h2>
+  <p>Strona działa bez śledzenia i reklam. Za Twoją zgodą zapamięta w przeglądarce wybrany język. Zgodę wycofasz w każdej chwili na dole strony. <a href="prywatnosc.html#cookies">Polityka prywatności</a></p>
+  <div class="ck-choose" id="ck-choose" hidden>
+    <p><strong>Niezbędne</strong><span>Zawsze włączone</span><small>Pamiętają Twoją decyzję z tego okna. Bez nich pytalibyśmy przy każdej wizycie.</small></p>
+    <label><strong>Wygoda</strong><input type="checkbox" name="comfort"><small>Pamiętają język i od razu otwierają stronę w tym języku.</small></label>
+    <button type="button" class="btn btn-small" data-consent="save">Zapisz wybór</button>
+  </div>
+  <div class="ck-go">
+    <button type="button" class="btn btn-small" data-consent="none">Tylko niezbędne</button>
+    <button type="button" class="btn btn-small" data-consent="all">Akceptuję wszystkie</button>
+    <button type="button" class="ck-more" aria-expanded="false" aria-controls="ck-choose">Ustawienia</button>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Deskling, strona główna">
@@ -113,7 +127,7 @@
         </div>
       </div>
       <div class="slide" role="group" aria-roledescription="slajd" aria-label="5 / 5: W nocy: pasek na górze" hidden>
-        <div class="wrap">
+        <img class="strip" src="../img/pl-topbar.png" width="1100" height="32" alt="" loading="lazy"><div class="wrap">
           <div class="say">
             <h2>A pulpit może zostać pusty</h2>
             <p>Od następnej wersji wszystko zmieści się na pasku u góry ekranu. Klikasz ikonkę i okno się wysuwa.</p>
@@ -121,7 +135,7 @@
             <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
           </div>
           <div class="stage n1 with-bar">
-            <img class="strip" src="../img/pl-topbar.png" width="1100" height="32" alt="" loading="lazy"><div class="win w1" data-depth="1"><img src="../img/pl-calendar.png" width="290" height="430" alt="Kalendarz wysunięty z paska" loading="lazy"></div>
+            <div class="win w1" data-depth="1"><img src="../img/pl-calendar.png" width="290" height="430" alt="Kalendarz wysunięty z paska" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -133,6 +147,20 @@
       <button type="button" class="round play" data-play="Uruchom slajdy" data-pause="Zatrzymaj slajdy" aria-label="Zatrzymaj slajdy"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6v12M15 6v12"/><path class="p2" d="M9 6l9 6-9 6z"/></svg></button>
     </div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Dokładamy do Windowsa to, czego mu brakuje</h2>
+      <p class="lead">Windows robi mnóstwo rzeczy, ale parę drobiazgów trzeba sobie dorobić. Po to jest Deskling.</p>
+      <ul class="missing">
+        <li><h3>Zadania na widoku</h3><p>Stoją w rogu pulpitu, odkąd włączysz komputer. Nie trzeba o nich pamiętać ani niczego otwierać.</p></li>
+        <li><h3>Drugi pasek, tylko Twój</h3><p class="soon">Od następnej wersji</p><p>Na górze ekranu, ze skrótami ułożonymi w grupy. Jedno kliknięcie otwiera cały komplet stron do pracy.</p></li>
+        <li><h3>Czas przy każdym zadaniu</h3><p>Minutnik zapisuje, ile poszło na ofertę, a ile na telefony. W piątek widzisz cały tydzień.</p></li>
+        <li><h3>Zegar, który widać z daleka</h3><p>Duża tarcza na pulpicie, w trzech wersjach. Podczas rundy pokazuje, ile zostało do przerwy.</p></li>
+      </ul>
+      <p class="ask"><strong>Brakuje Ci czegoś jeszcze?</strong> <a class="btn quiet" href="pomysly.html">Napisz, co dodać</a></p>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -177,14 +205,17 @@
   <section class="see">
     <div class="wrap">
       <h2>Dowiedz się więcej</h2>
-      <ul class="more"><li><a href="skroty.html"><strong>Skróty klawiszowe</strong><span>Win + Alt + T z dowolnego miejsca, F2, F4, Delete i strzałki.</span></a></li><li><a href="porownanie.html"><strong>Porównanie</strong><span>Czym różni się od Microsoft To Do i Karteczek, i kiedy lepiej wybrać coś innego.</span></a></li><li><a href="poradnik.html"><strong>Poradnik</strong><span>Każda funkcja opisana po kolei, prostym językiem.</span></a></li><li><a href="cena.html"><strong>Cena</strong><span>W becie wszystko za darmo. Sprawdź, co zostanie darmowe później.</span></a></li><li><a href="pytania.html"><strong>Pytania</strong><span>Najczęstsze pytania i co zrobić, gdy coś nie działa.</span></a></li><li><a href="co-nowego.html"><strong>Co nowego</strong><span>Każda zmiana od pierwszej wersji i to, nad czym teraz pracujemy.</span></a></li></ul>
+      <ul class="more"><li><a href="skroty.html"><strong>Skróty klawiszowe</strong><span>Win + Alt + T z dowolnego miejsca, F2, F4, Delete i strzałki.</span></a></li><li><a href="porownanie.html"><strong>Porównanie</strong><span>Czym różni się od Microsoft To Do i Karteczek, i kiedy lepiej wybrać coś innego.</span></a></li><li><a href="poradnik.html"><strong>Poradnik</strong><span>Każda funkcja opisana po kolei, prostym językiem.</span></a></li><li><a href="cena.html"><strong>Cena</strong><span>W becie wszystko za darmo. Sprawdź, co zostanie darmowe później.</span></a></li><li><a href="pomysly.html"><strong>Pomysły i oceny</strong><span>Zaproponuj dodatek, zgłoś błąd albo wystaw ocenę.</span></a></li><li><a href="co-nowego.html"><strong>Co nowego</strong><span>Każda zmiana od pierwszej wersji i to, nad czym teraz pracujemy.</span></a></li></ul>
     </div>
   </section>
   <section class="cta">
     <div class="wrap">
-      <h2>Postaw zadania tam, gdzie je widać</h2>
-      <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
-      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a>
+      <div>
+        <h2>Postaw zadania tam, gdzie je widać</h2>
+        <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
+        <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn quiet" href="pomysly.html">Czego Ci brakuje?</a></div>
+      </div>
+      <img src="../img/pl-tasks-dark.png" width="320" height="480" loading="lazy" alt="">
     </div>
   </section>
 </main>
@@ -194,15 +225,11 @@
     <div class="foot">
       <div><h2>Funkcje</h2><ul><li><a href="listy.html">Listy zadań</a></li><li><a href="przypomnienia.html">Przypomnienia</a></li><li><a href="minutnik.html">Minutnik i statystyki</a></li><li><a href="dodatki.html">Dodatki na pulpicie</a></li><li><a href="pasek.html">Pasek na górze ekranu</a></li><li><a href="wyglad.html">Okno i wygląd</a></li><li><a href="skroty.html">Skróty klawiszowe</a></li></ul></div>
       <div><h2>Pomoc</h2><ul><li><a href="poradnik.html">Poradnik</a></li><li><a href="pytania.html">Pytania</a></li><li><a href="microsoft-to-do.html">Przenosiny z Microsoft To Do</a></li><li><a href="porownanie.html">Porównanie</a></li><li><a href="mailto:szapiel104@gmail.com">Kontakt</a></li></ul></div>
-      <div><h2>Deskling</h2><ul><li><a href="cena.html">Cena</a></li><li><a href="co-nowego.html">Co nowego</a></li><li><a href="prywatnosc.html">Prywatność</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Deskling w Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="cena.html">Cena</a></li><li><a href="co-nowego.html">Co nowego</a></li><li><a href="pomysly.html">Pomysły i oceny</a></li><li><a href="prywatnosc.html">Prywatność</a></li><li><button type="button" class="ck-open">Ustawienia cookies</button></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Deskling w Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></li></ul></div>
     </div>
     <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows i Outlook to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p></div>
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="Wróć na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
-<div class="cookies" role="region" aria-label="Informacja o ciasteczkach" hidden>
-  <p>Ta strona nie używa ciasteczek i nikogo nie śledzi. Zapamiętamy tylko to, że zamykasz tę informację. <a href="prywatnosc.html">Prywatność</a></p>
-  <button type="button" class="btn btn-small">Rozumiem</button>
-</div>
 </body>
 </html>

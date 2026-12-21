@@ -35,14 +35,93 @@
     if (!e.relatedTarget.closest(".top")) toggleMenu(false);
   });
 
-  // ---------- ciasteczka: strona ich nie ma, więc wystarczy informacja ----------
+  // ---------- zgoda: do czasu decyzji nic nie jest zapisane ----------
+  const VERSION = 1; // zmień, gdy dojdzie nowy rodzaj zapisu: wtedy pytamy jeszcze raz
+  const YEAR = 365 * 24 * 3600 * 1000;
   const note = $(".cookies");
-  const store = { get: () => { try { return localStorage.getItem("cookies-note"); } catch { return null; } }, set: () => { try { localStorage.setItem("cookies-note", "1"); } catch { /* tryb prywatny */ } } };
-  if (!store.get()) note.hidden = false;
-  $("button", note).addEventListener("click", () => {
+  const comfort = $("[name=comfort]", note);
+  const more = $(".ck-more", note);
+  const memory = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* tryb prywatny */ } },
+    drop: (k) => { try { localStorage.removeItem(k); } catch { /* tryb prywatny */ } },
+  };
+  const lang = document.documentElement.lang;
+  const readConsent = () => {
+    try {
+      const c = JSON.parse(memory.get("consent"));
+      return c?.v === VERSION && Date.now() - Date.parse(c.at) < YEAR ? c : null;
+    } catch {
+      return null;
+    }
+  };
+  const choosing = (on) => {
+    set(more, on);
+    $("#ck-choose").hidden = !on;
+  };
+  memory.drop("cookies-note"); // z poprzedniej wersji strony
+  let consent = readConsent();
+  if (!consent) {
+    memory.drop("consent");
+    memory.drop("lang");
+    note.hidden = false;
+  }
+  let opener = null;
+  const decide = (yes) => {
+    consent = { v: VERSION, at: new Date().toISOString(), comfort: yes };
+    memory.set("consent", JSON.stringify(consent));
+    if (yes) memory.set("lang", lang);
+    else memory.drop("lang");
     note.hidden = true;
-    store.set();
+    opener?.focus();
+  };
+  more.addEventListener("click", () => choosing(!isOpen(more)));
+  note.addEventListener("click", (e) => {
+    const what = e.target.closest("[data-consent]")?.dataset.consent;
+    if (what) decide(what === "all" || (what === "save" && comfort.checked));
   });
+  for (const b of document.querySelectorAll(".ck-open"))
+    b.addEventListener("click", () => {
+      opener = b;
+      comfort.checked = !!consent?.comfort;
+      choosing(true);
+      note.hidden = false;
+      $("h2", note).focus();
+    });
+  for (const f of document.querySelectorAll(".flags a")) f.addEventListener("click", () => consent?.comfort && memory.set("lang", f.lang));
+  // Kto wchodzi z zewnątrz na stronę główną, dostaje ją w swoim języku.
+  const saved = consent?.comfort && memory.get("lang");
+  if ($(".hero") && saved && saved !== lang && !document.referrer.startsWith(location.origin)) {
+    const there = [...document.querySelectorAll(".flags a")].find((f) => f.lang === saved);
+    if (there) return location.replace(there.href);
+  }
+
+  // ---------- pomysły: gotowa wiadomość w poczcie piszącego ----------
+  const idea = $(".idea");
+  if (idea) {
+    const box = idea.elements.text;
+    const say = (t) => ($("#idea-say").textContent = t);
+    const ready = () => {
+      const ok = box.value.trim().length >= 10;
+      box.setAttribute("aria-invalid", String(!ok));
+      if (ok) return true;
+      say(idea.dataset.short);
+      box.focus();
+      return false;
+    };
+    idea.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!ready()) return;
+      const to = $('a[href^="mailto:"]', idea).href;
+      location.href = `${to}?subject=${encodeURIComponent(`${idea.dataset.subject}: ${idea.elements.kind.value}`)}&body=${encodeURIComponent(box.value.trim().replace(/\r?\n/g, "\r\n"))}`;
+      say(idea.dataset.opened);
+    });
+    $("[data-copy]", idea).addEventListener("click", async () => {
+      if (!ready()) return;
+      const text = `${idea.dataset.subject}: ${idea.elements.kind.value}\n\n${box.value.trim()}`;
+      await navigator.clipboard.writeText(text).then(() => say(idea.dataset.copied), () => box.select());
+    });
+  }
 
   // ---------- przewijanie: cień pod menu, strzałka do góry, głębia sceny ----------
   const hero = $(".hero");

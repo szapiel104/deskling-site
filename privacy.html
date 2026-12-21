@@ -21,14 +21,28 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon-256.png">
-<link rel="stylesheet" href="style.css?v=365b83ea">
+<link rel="stylesheet" href="style.css?v=9340756b">
 <script>document.documentElement.classList.add("js")</script>
-<script src="site.js?v=493563e7" defer></script>
+<script src="site.js?v=2c44d6d4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Deskling","item":"https://szapiel104.github.io/deskling-site/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://szapiel104.github.io/deskling-site/privacy.html"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<div class="cookies" role="region" aria-label="Cookie consent" hidden>
+  <h2 tabindex="-1">Cookies: you decide</h2>
+  <p>This site works without tracking or ads. With your consent it remembers your language in this browser. You can withdraw consent at any time at the bottom of the page. <a href="privacy.html#cookies">Privacy policy</a></p>
+  <div class="ck-choose" id="ck-choose" hidden>
+    <p><strong>Necessary</strong><span>Always on</span><small>They remember your decision from this window. Without them we would ask on every visit.</small></p>
+    <label><strong>Convenience</strong><input type="checkbox" name="comfort"><small>They remember your language and open the site in it right away.</small></label>
+    <button type="button" class="btn btn-small" data-consent="save">Save my choice</button>
+  </div>
+  <div class="ck-go">
+    <button type="button" class="btn btn-small" data-consent="none">Necessary only</button>
+    <button type="button" class="btn btn-small" data-consent="all">Accept all</button>
+    <button type="button" class="ck-more" aria-expanded="false" aria-controls="ck-choose">Settings</button>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Deskling, home page">
@@ -52,8 +66,15 @@
 </header>
 
 <main id="main">
-  <div class="wrap doc">  <h1>Deskling Privacy Policy</h1>
-  <p class="meta">Effective December 21, 2026. Deskling is a Windows app published by SuroCrave, Michał Szapiel, Poland.</p>
+  <div class="page-head p-privacy">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="You are here"><a href="./">Deskling</a><span aria-hidden="true">/</span><span aria-current="page">Privacy</span></nav>
+      <h1>Privacy policy</h1>
+      <p class="lead">The app collects no data, and the website asks for consent. In force from 21 December 2026.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap doc">  <p class="meta">Deskling is a Windows app published by SuroCrave, Michał Szapiel, Poland.</p>
 
   <h2>In short</h2>
   <p>Deskling does not collect, send or sell any of your data. Everything you type stays on your computer.</p>
@@ -90,8 +111,21 @@
   <h2>Purchases</h2>
   <p>If you buy a Deskling Pro subscription in the future, payment is handled entirely by the Microsoft Store. We never see your card or account details. The app only asks the Microsoft Store whether the subscription is active.</p>
 
-  <h2>This website</h2>
-  <p>The site uses no cookies, analytics or ads. It only remembers in your browser that you closed the note about cookies. It is hosted on GitHub Pages, which logs visitors' IP addresses for security, under GitHub's privacy statement.</p>
+  <h2 id="cookies">This website and cookies</h2>
+  <p>The site has no analytics, no ads and no scripts from other companies. Instead of cookies it uses your browser's own storage (localStorage), and the same consent rules apply to it. What is stored never leaves your device.</p>
+  <div class="table" role="region" aria-label="What the site stores" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">What for</th><th scope="col">How long</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">consent</th><td>Necessary</td><td>Remembers your decision and its date</td><td>12 months, then we ask again</td></tr>
+        <tr><th scope="row">lang</th><td>Convenience, only with consent</td><td>Remembers the language of the site</td><td>Until you withdraw consent, 12 months at most</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nothing is stored before you choose, and refusing blocks nothing. To change or withdraw consent use <button type="button" class="ck-open">Cookie settings</button>, also at the bottom of every page. Withdrawing consent deletes the stored language at once.</p>
+  <p>The necessary entry is stored because without it the site could not respect your decision. The language is stored on the basis of your consent (Article 6(1)(a) GDPR and the ePrivacy rules).</p>
+  <p>The site is hosted on GitHub Pages (GitHub, Inc., USA). GitHub logs visitors' IP addresses for security, under its own privacy statement.</p>
+  <p>The form on the <a href="ideas.html">Ideas and ratings</a> page sends nothing by itself. It prepares a message that you send from your own mail.</p>
 
   <h2>Changes</h2>
   <p>If we change how data is handled (for example by adding optional sync), we will update this page before releasing that version.</p>
@@ -103,6 +137,17 @@
   <h2>Contact</h2>
   <p>Privacy questions: <a href="mailto:szapiel104@gmail.com">szapiel104@gmail.com</a></p>
 </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <h2>Put your tasks where you can see them</h2>
+        <p class="lead">Free from Microsoft Store, ready in a minute.</p>
+        <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a><a class="btn quiet" href="ideas.html">What are you missing?</a></div>
+      </div>
+      <img src="img/en-tasks-dark.png" width="320" height="480" loading="lazy" alt="">
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -110,15 +155,11 @@
     <div class="foot">
       <div><h2>Features</h2><ul><li><a href="lists.html">Task lists</a></li><li><a href="reminders.html">Reminders</a></li><li><a href="focus-timer.html">Focus timer and stats</a></li><li><a href="widgets.html">Desktop widgets</a></li><li><a href="top-bar.html">Bar at the top</a></li><li><a href="look.html">Window and look</a></li><li><a href="shortcuts.html">Keyboard shortcuts</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="guide.html">Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="microsoft-to-do.html">Moving from Microsoft To Do</a></li><li><a href="compare.html">Comparison</a></li><li><a href="mailto:szapiel104@gmail.com">Contact</a></li></ul></div>
-      <div><h2>Deskling</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="changelog.html">What's new</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Deskling in Microsoft Store<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="changelog.html">What's new</a></li><li><a href="ideas.html">Ideas and ratings</a></li><li><a href="privacy.html">Privacy</a></li><li><button type="button" class="ck-open">Cookie settings</button></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Deskling in Microsoft Store<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
     </div>
     <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows and Outlook are trademarks of the Microsoft group of companies. Deskling is not affiliated with it.</p></div>
   </div>
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
-<div class="cookies" role="region" aria-label="About cookies" hidden>
-  <p>This site uses no cookies and tracks nobody. We only remember that you closed this note. <a href="privacy.html">Privacy</a></p>
-  <button type="button" class="btn btn-small">Got it</button>
-</div>
 </body>
 </html>

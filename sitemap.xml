@@ -169,6 +169,18 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/co-nowego.html"/>
   </url>
   <url>
+    <loc>https://szapiel104.github.io/deskling-site/ideas.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/pomysly.html"/>
+  </url>
+  <url>
+    <loc>https://szapiel104.github.io/deskling-site/pl/pomysly.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/pomysly.html"/>
+  </url>
+  <url>
     <loc>https://szapiel104.github.io/deskling-site/privacy.html</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/privacy.html"/>
