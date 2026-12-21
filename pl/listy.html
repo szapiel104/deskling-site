@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl">
+<!-- Buduje scripts/site-build.mjs. Treść zmieniaj w scripts/site/, nie tutaj. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista zadań na pulpit Windows: praca, dom i zakupy naraz</title>
+<meta name="description" content="Wiele list zadań w jednym oknie na pulpicie Windows. Widok Na dziś, szukanie we wszystkich listach, kosz na 30 dni i przeciąganie między listami.">
+<link rel="canonical" href="https://szapiel104.github.io/deskling-site/pl/listy.html">
+<link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/lists.html">
+<link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/listy.html">
+<link rel="alternate" hreflang="x-default" href="https://szapiel104.github.io/deskling-site/lists.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskling">
+<meta property="og:title" content="Lista zadań na pulpit Windows: praca, dom i zakupy naraz">
+<meta property="og:description" content="Wiele list zadań w jednym oknie na pulpicie Windows. Widok Na dziś, szukanie we wszystkich listach, kosz na 30 dni i przeciąganie między listami.">
+<meta property="og:url" content="https://szapiel104.github.io/deskling-site/pl/listy.html">
+<meta property="og:image" content="https://szapiel104.github.io/deskling-site/img/og-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="stylesheet" href="../style.css?v=365b83ea">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../site.js?v=493563e7" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Deskling","item":"https://szapiel104.github.io/deskling-site/pl/"},{"@type":"ListItem","position":2,"name":"Listy zadań","item":"https://szapiel104.github.io/deskling-site/pl/listy.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Deskling, strona główna">
+      <svg class="mark" viewBox="0 0 88 92" aria-hidden="true"><path d="M7 0h29c17 0 33 10 41 27H0V7a7 7 0 0 1 7-7z"/><path d="M0 32.5h79.5a46 46 0 0 1 0 27H0z"/><path d="M0 65h77c-8 17-24 27-41 27H7a7 7 0 0 1-7-7z"/></svg>
+      Deskling
+    </a>
+    <nav id="menu" aria-label="Główna">
+      <div class="drop here">
+        <button type="button" aria-expanded="false" aria-controls="menu-features">Funkcje<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.500 3.500 3.500-3.500"/></svg></button>
+        <div id="menu-features"><a href="listy.html" aria-current="page">Listy zadań</a><a href="przypomnienia.html">Przypomnienia</a><a href="minutnik.html">Minutnik i statystyki</a><a href="dodatki.html">Dodatki na pulpicie</a><a href="pasek.html">Pasek na górze ekranu</a><a href="wyglad.html">Okno i wygląd</a><a href="skroty.html">Skróty klawiszowe</a></div>
+      </div>
+      <a href="poradnik.html">Poradnik</a>
+      <a href="cena.html">Cena</a>
+      <a href="pytania.html">Pytania</a>
+      <a href="co-nowego.html">Co nowego</a>
+    </nav>
+    <div class="flags" role="group" aria-label="Język"><a href="listy.html" hreflang="pl" lang="pl" aria-label="Polski" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d4213d" d="M0 10h30v10H0z"/></svg></a><a href="../lists.html" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.5" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
+    <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Jesteś tutaj"><a href="./">Deskling</a><span aria-hidden="true">/</span><span aria-current="page">Listy zadań</span></nav>
+      <h1>Wszystkie listy zadań w jednym oknie</h1>
+      <p class="lead">Praca, dom i zakupy stoją jedna pod drugą na pulpicie. Odhaczasz, przeciągasz i szukasz bez przełączania się między kartami.</p>
+    </div>
+  </div>
+  <section id="listy">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Wszystkie listy naraz, każda w swojej karcie</h2>
+        <p>Praca, dom, zakupy i projekty stoją jedna pod drugą. Każda lista ma własną kartę z licznikiem „2 z 6 zrobione” i może mieć ikonkę emoji. Listę, której teraz nie potrzebujesz, zwijasz jednym kliknięciem.</p>
+        <p>Zadania przeciągasz myszą, także z listy na listę. Odhaczone zjeżdżają na dół, a miotełka przy liczniku czyści zrobione z jednej listy. Ta w pasku okna sprząta wszystkie naraz, a Ctrl+Z cofa porządki.</p>
+      </div>
+      <img class="wide" src="../img/pl-big.png" width="760" height="420" loading="lazy"
+           alt="Duże okno Desklinga z listą Praca: zaległe zadanie, termin na jutro i zadanie powtarzane co tydzień">
+    </div>
+  </section>
+
+  <section class="alt" id="na-dzis">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Co na dziś, ze wszystkich list</h2>
+        <p>Przełącznik „Na dziś” nad listami pokazuje tylko zaległe zadania i te z dzisiejszym terminem. Dołożysz do nich każde inne zadanie: wystarczy kliknąć słoneczko na jego belce.</p>
+        <p>Lupka albo Ctrl+F szuka we wszystkich listach naraz, także w zwiniętych. Polskie znaki nie mają znaczenia, więc „faktura” znajdziesz, wpisując „fakt”.</p>
+      </div>
+      <div class="pair">
+        <img class="shot" src="../img/pl-today.png" width="320" height="480" loading="lazy" alt="Widok Na dziś: zaległe zadanie i dwa zadania oznaczone słoneczkiem z list Praca i Dom">
+        <img class="shot" src="../img/pl-search.png" width="320" height="480" loading="lazy" alt="Szukanie: po wpisaniu fakt zostaje zadanie Faktura dla klienta">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="prose">
+        <p class="soon">Od następnej wersji</p>
+        <h2>Pilne, ważne albo kiedyś</h2>
+        <p>Chorągiewka przy zadaniu mówi, co zrobić najpierw. Klikasz ją albo naciskasz na klawiaturze 1 (pilne), 2 (ważne) lub 3 (kiedyś). Zero zdejmuje oznaczenie.</p>
+        <p>W menu listy jest „Ułóż według ważności”. Pilne sprawy idą na górę, a reszta zachowuje swoją kolejność.</p>
+      </div>
+      <img class="shot" src="../img/pl-priority.png" width="320" height="480" loading="lazy" alt="Lista Praca z kolorowymi chorągiewkami ważności przy zadaniach">
+    </div>
+  </section>
+  <section class="alt">
+    <div class="wrap prose">
+      <p class="soon">Od następnej wersji</p>
+      <h2>Przenosiny z Microsoft To Do</h2>
+      <p>Deskling wczyta plik JSON albo CSV z Twoimi listami. Razem z zadaniami przychodzą terminy, gwiazdki i kroki. Gwiazdka zamienia się w oznaczenie „ważne”, a listy dokładają się do tych, które już masz.</p>
+      <p>Skąd wziąć taki plik, opisujemy krok po kroku na stronie o <a href="microsoft-to-do.html">przenosinach z To Do</a>.</p>
+    </div>
+  </section>
+
+  <section id="kosz">
+    <div class="wrap split flip">
+      <div class="prose">
+        <h2>Usunięte zadanie da się odzyskać</h2>
+        <p>Pomyłkę z ostatniej chwili cofasz przez Ctrl+Z albo przycisk „Cofnij” na pasku, który pojawia się na 5 sekund. Starsze usunięte zadania czekają w koszu przez 30 dni, pogrupowane według list, z których pochodzą. Jednym kliknięciem wracają na swoje miejsce.</p>
+        <p>Całe listy zapiszesz też do pliku i wczytasz z powrotem, na przykład przed reinstalacją systemu. Import dokłada listy do tych, które już masz, zamiast je nadpisywać.</p>
+      </div>
+      <img class="shot" src="../img/pl-trash.png" width="320" height="480" loading="lazy"
+           alt="Kosz z zadaniami pogrupowanymi według list Praca i Dom, z informacją, za ile dni znikną">
+    </div>
+  </section>
+
+  <section class="see">
+    <div class="wrap">
+      <h2>Zobacz też</h2>
+      <ul class="more"><li><a href="przypomnienia.html"><strong>Przypomnienia</strong><span>Powiadomienie Windows o czasie i zadania, które wracają co dzień, co tydzień lub co miesiąc.</span></a></li><li><a href="skroty.html"><strong>Skróty klawiszowe</strong><span>Win + Alt + T z dowolnego miejsca, F2, F4, Delete i strzałki.</span></a></li><li><a href="microsoft-to-do.html"><strong>Przenosiny z Microsoft To Do</strong><span>To Do znika 30 czerwca 2027. Zobacz, jak wyjąć z niego swoje listy.</span></a></li></ul>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Postaw zadania tam, gdzie je widać</h2>
+      <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
+      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h2>Funkcje</h2><ul><li><a href="listy.html">Listy zadań</a></li><li><a href="przypomnienia.html">Przypomnienia</a></li><li><a href="minutnik.html">Minutnik i statystyki</a></li><li><a href="dodatki.html">Dodatki na pulpicie</a></li><li><a href="pasek.html">Pasek na górze ekranu</a></li><li><a href="wyglad.html">Okno i wygląd</a></li><li><a href="skroty.html">Skróty klawiszowe</a></li></ul></div>
+      <div><h2>Pomoc</h2><ul><li><a href="poradnik.html">Poradnik</a></li><li><a href="pytania.html">Pytania</a></li><li><a href="microsoft-to-do.html">Przenosiny z Microsoft To Do</a></li><li><a href="porownanie.html">Porównanie</a></li><li><a href="mailto:szapiel104@gmail.com">Kontakt</a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="cena.html">Cena</a></li><li><a href="co-nowego.html">Co nowego</a></li><li><a href="prywatnosc.html">Prywatność</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Deskling w Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></li></ul></div>
+    </div>
+    <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows i Outlook to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p></div>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Wróć na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
+<div class="cookies" role="region" aria-label="Informacja o ciasteczkach" hidden>
+  <p>Ta strona nie używa ciasteczek i nikogo nie śledzi. Zapamiętamy tylko to, że zamykasz tę informację. <a href="prywatnosc.html">Prywatność</a></p>
+  <button type="button" class="btn btn-small">Rozumiem</button>
+</div>
+</body>
+</html>

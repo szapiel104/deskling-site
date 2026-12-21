@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pl">
+<!-- Buduje scripts/site-build.mjs. Treść zmieniaj w scripts/site/, nie tutaj. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minutnik skupienia na Windows ze statystykami czasu</title>
+<meta name="description" content="Minutnik pomodoro na pulpit Windows połączony z listą zadań. Rundy od 15 do 60 minut, przerwy, dźwięki i statystyki czasu dla każdego zadania.">
+<link rel="canonical" href="https://szapiel104.github.io/deskling-site/pl/minutnik.html">
+<link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/focus-timer.html">
+<link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/minutnik.html">
+<link rel="alternate" hreflang="x-default" href="https://szapiel104.github.io/deskling-site/focus-timer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskling">
+<meta property="og:title" content="Minutnik skupienia na Windows ze statystykami czasu">
+<meta property="og:description" content="Minutnik pomodoro na pulpit Windows połączony z listą zadań. Rundy od 15 do 60 minut, przerwy, dźwięki i statystyki czasu dla każdego zadania.">
+<meta property="og:url" content="https://szapiel104.github.io/deskling-site/pl/minutnik.html">
+<meta property="og:image" content="https://szapiel104.github.io/deskling-site/img/og-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="stylesheet" href="../style.css?v=365b83ea">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../site.js?v=493563e7" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Deskling","item":"https://szapiel104.github.io/deskling-site/pl/"},{"@type":"ListItem","position":2,"name":"Minutnik i statystyki","item":"https://szapiel104.github.io/deskling-site/pl/minutnik.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Deskling, strona główna">
+      <svg class="mark" viewBox="0 0 88 92" aria-hidden="true"><path d="M7 0h29c17 0 33 10 41 27H0V7a7 7 0 0 1 7-7z"/><path d="M0 32.5h79.5a46 46 0 0 1 0 27H0z"/><path d="M0 65h77c-8 17-24 27-41 27H7a7 7 0 0 1-7-7z"/></svg>
+      Deskling
+    </a>
+    <nav id="menu" aria-label="Główna">
+      <div class="drop here">
+        <button type="button" aria-expanded="false" aria-controls="menu-features">Funkcje<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.500 3.500 3.500-3.500"/></svg></button>
+        <div id="menu-features"><a href="listy.html">Listy zadań</a><a href="przypomnienia.html">Przypomnienia</a><a href="minutnik.html" aria-current="page">Minutnik i statystyki</a><a href="dodatki.html">Dodatki na pulpicie</a><a href="pasek.html">Pasek na górze ekranu</a><a href="wyglad.html">Okno i wygląd</a><a href="skroty.html">Skróty klawiszowe</a></div>
+      </div>
+      <a href="poradnik.html">Poradnik</a>
+      <a href="cena.html">Cena</a>
+      <a href="pytania.html">Pytania</a>
+      <a href="co-nowego.html">Co nowego</a>
+    </nav>
+    <div class="flags" role="group" aria-label="Język"><a href="minutnik.html" hreflang="pl" lang="pl" aria-label="Polski" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d4213d" d="M0 10h30v10H0z"/></svg></a><a href="../focus-timer.html" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.5" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
+    <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Jesteś tutaj"><a href="./">Deskling</a><span aria-hidden="true">/</span><span aria-current="page">Minutnik i statystyki</span></nav>
+      <h1>Minutnik, który wie, nad czym pracujesz</h1>
+      <p class="lead">Wybierasz zadanie i włączasz rundę. Po tygodniu widzisz, ile czasu poszło na oferty, a ile na telefony.</p>
+    </div>
+  </div>
+  <section id="skupienie">
+    <div class="wrap split flip">
+      <div class="prose">
+        <h2>Minutnik skupienia i statystyki czasu</h2>
+        <p>Wybierasz zadanie z listy i włączasz minutnik. Pracujesz 15, 25, 45 albo 60 minut, potem robisz przerwę na 5, 10 albo 15. Koniec rundy ogłasza powiadomienie Windows i krótki dźwięk, a licznik pokazuje, ile rund masz za sobą dziś.</p>
+        <p>Minutnik ma trzy tarcze do wyboru: pierścień, kreski albo same cyfry. Stoi w osobnym okienku, które może zostać na wierzchu, kiedy pracujesz w innych programach.</p>
+        <h3>Gdzie naprawdę idzie czas</h3>
+        <p>Każda runda trafia do statystyk. Widzisz łączny czas dziś, w tym tygodniu i w tym miesiącu, wykres dzień po dniu oraz zadania i listy, nad którymi siedziałeś najdłużej.</p>
+      </div>
+      <div class="pair">
+        <img class="shot widget" src="../img/pl-focus.png" width="240" height="330" loading="lazy" alt="Minutnik skupienia: zostało 14:32, zadanie Przygotować slajdy na poniedziałek, dziś 2 rundy">
+        <img class="shot" src="../img/pl-stats.png" width="320" height="480" loading="lazy" alt="Statystyki tygodnia: 7 godzin 30 minut, 18 rund skupienia i wykres dzień po dniu">
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap prose">
+      <h2>Jedna runda krok po kroku</h2>
+      <ol class="steps">
+        <li>Włącz minutnik w ustawieniach, wśród dodatków na pulpicie.</li>
+        <li>Wybierz zadanie z listy. Możesz też zostawić „Bez zadania”.</li>
+        <li>Kliknij „Start” i pracuj, aż usłyszysz gong.</li>
+        <li>Zrób przerwę. Krótka melodyjka da znać, że czas wracać.</li>
+      </ol>
+      <p>Dźwięki wyłączysz, jeśli pracujesz w cichym biurze. Powiadomienie Windows pokaże się i tak.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap stack">
+      <div class="prose">
+        <p class="soon">Od następnej wersji</p>
+        <h2>Czas do końca na pasku u góry</h2>
+        <p>Gdy używasz <a href="pasek.html">paska na górze ekranu</a>, minutnik nie zajmuje miejsca na pulpicie. Obok jego ikonki widać, ile zostało do końca rundy. Klikniesz i wysuwa się całe okienko, a gdy je schowasz, czas leci dalej.</p>
+      </div>
+      <img class="strip" src="../img/pl-topbar.png" width="1100" height="32" loading="lazy" alt="Pasek na górze ekranu z odliczaniem minutnika">
+    </div>
+  </section>
+
+  <section class="see">
+    <div class="wrap">
+      <h2>Zobacz też</h2>
+      <ul class="more"><li><a href="pasek.html"><strong>Pasek na górze ekranu</strong><span>Skróty w grupach po lewej, lista, kalendarz i minutnik po prawej. Pulpit zostaje pusty.</span></a></li><li><a href="listy.html"><strong>Listy zadań</strong><span>Praca, dom i zakupy jedna pod drugą. Zwijasz to, czego teraz nie potrzebujesz.</span></a></li><li><a href="dodatki.html"><strong>Dodatki na pulpicie</strong><span>Zegar, szybkie linki, odliczanie dni, a wkrótce kalendarz i karteczki.</span></a></li></ul>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Postaw zadania tam, gdzie je widać</h2>
+      <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
+      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h2>Funkcje</h2><ul><li><a href="listy.html">Listy zadań</a></li><li><a href="przypomnienia.html">Przypomnienia</a></li><li><a href="minutnik.html">Minutnik i statystyki</a></li><li><a href="dodatki.html">Dodatki na pulpicie</a></li><li><a href="pasek.html">Pasek na górze ekranu</a></li><li><a href="wyglad.html">Okno i wygląd</a></li><li><a href="skroty.html">Skróty klawiszowe</a></li></ul></div>
+      <div><h2>Pomoc</h2><ul><li><a href="poradnik.html">Poradnik</a></li><li><a href="pytania.html">Pytania</a></li><li><a href="microsoft-to-do.html">Przenosiny z Microsoft To Do</a></li><li><a href="porownanie.html">Porównanie</a></li><li><a href="mailto:szapiel104@gmail.com">Kontakt</a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="cena.html">Cena</a></li><li><a href="co-nowego.html">Co nowego</a></li><li><a href="prywatnosc.html">Prywatność</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Deskling w Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></li></ul></div>
+    </div>
+    <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows i Outlook to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p></div>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Wróć na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
+<div class="cookies" role="region" aria-label="Informacja o ciasteczkach" hidden>
+  <p>Ta strona nie używa ciasteczek i nikogo nie śledzi. Zapamiętamy tylko to, że zamykasz tę informację. <a href="prywatnosc.html">Prywatność</a></p>
+  <button type="button" class="btn btn-small">Rozumiem</button>
+</div>
+</body>
+</html>

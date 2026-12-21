@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pl">
+<!-- Buduje scripts/site-build.mjs. Treść zmieniaj w scripts/site/, nie tutaj. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,43 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskling">
 <meta property="og:title" content="Deskling: lista zadań, która mieszka na pulpicie Windows">
-<meta property="og:description" content="Przypomnienia, minutnik skupienia, statystyki i zegar na pulpicie. Za darmo, bez konta.">
+<meta property="og:description" content="Darmowa lista zadań w rogu pulpitu Windows 11 i 10: przypomnienia, zadania cykliczne, minutnik skupienia, statystyki i zegar na pulpicie. Bez konta.">
 <meta property="og:url" content="https://szapiel104.github.io/deskling-site/pl/">
 <meta property="og:image" content="https://szapiel104.github.io/deskling-site/img/og-pl.png">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/icon-256.png">
-<link rel="stylesheet" href="../style.css?v=617db99c">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Deskling",
-  "description": "Lista zadań, która stoi w rogu pulpitu Windows i startuje razem z systemem. Przypomnienia, zadania cykliczne, minutnik skupienia, statystyki i dodatki na pulpicie.",
-  "applicationCategory": "ProductivityApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "url": "https://szapiel104.github.io/deskling-site/pl/",
-  "downloadUrl": "https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl",
-  "image": "https://szapiel104.github.io/deskling-site/img/icon-256.png",
-  "screenshot": "https://szapiel104.github.io/deskling-site/img/pl-tasks-light.png",
-  "featureList": [
-    "Wiele list zadań w jednym widoku",
-    "Przypomnienia z powiadomieniem Windows",
-    "Zadania powtarzane codziennie, co tydzień lub co miesiąc",
-    "Widok Na dziś i szukanie we wszystkich listach",
-    "Minutnik skupienia i statystyki czasu pracy",
-    "Zegar, szybkie linki i odliczanie na pulpicie",
-    "Kosz z przywracaniem przez 30 dni",
-    "Pełna obsługa z klawiatury"
-  ],
-  "inLanguage": ["pl", "en"],
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
-  "publisher": { "@type": "Organization", "name": "SuroCrave", "email": "szapiel104@gmail.com" }
-}
-</script>
+<link rel="stylesheet" href="../style.css?v=365b83ea">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../site.js?v=493563e7" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Deskling","description":"Darmowa lista zadań w rogu pulpitu Windows 11 i 10: przypomnienia, zadania cykliczne, minutnik skupienia, statystyki i zegar na pulpicie. Bez konta.","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10, Windows 11","url":"https://szapiel104.github.io/deskling-site/pl/","downloadUrl":"https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl","image":"https://szapiel104.github.io/deskling-site/img/icon-256.png","screenshot":"https://szapiel104.github.io/deskling-site/img/pl-tasks-light.png","featureList":["Praca, dom i zakupy jedna pod drugą. Zwijasz to, czego teraz nie potrzebujesz.","Powiadomienie Windows o czasie i zadania, które wracają co dzień, co tydzień lub co miesiąc.","Runda pracy nad jednym zadaniem, potem przerwa. Statystyki pokażą, na co poszedł tydzień.","Zegar, szybkie linki, odliczanie dni, a wkrótce kalendarz i karteczki.","Pod oknami, normalnie albo na wierzchu. Jasny lub ciemny motyw i tekst do 200%."],"inLanguage":["pl","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"publisher":{"@type":"Organization","name":"SuroCrave","email":"szapiel104@gmail.com"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -59,313 +35,174 @@
       <svg class="mark" viewBox="0 0 88 92" aria-hidden="true"><path d="M7 0h29c17 0 33 10 41 27H0V7a7 7 0 0 1 7-7z"/><path d="M0 32.5h79.5a46 46 0 0 1 0 27H0z"/><path d="M0 65h77c-8 17-24 27-41 27H7a7 7 0 0 1-7-7z"/></svg>
       Deskling
     </a>
-    <nav aria-label="Główna">
-      <a class="hide-sm" href="#funkcje">Funkcje</a>
-      <a class="hide-sm" href="#dodatki">Dodatki</a>
-      <a class="hide-sm" href="#pytania">Pytania</a>
-      <a class="hide-sm" href="co-nowego.html">Co nowego</a>
-      <a href="../" hreflang="en" lang="en">English</a>
-      <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo</a>
+    <nav id="menu" aria-label="Główna">
+      <div class="drop">
+        <button type="button" aria-expanded="false" aria-controls="menu-features">Funkcje<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.500 3.500 3.500-3.500"/></svg></button>
+        <div id="menu-features"><a href="listy.html">Listy zadań</a><a href="przypomnienia.html">Przypomnienia</a><a href="minutnik.html">Minutnik i statystyki</a><a href="dodatki.html">Dodatki na pulpicie</a><a href="pasek.html">Pasek na górze ekranu</a><a href="wyglad.html">Okno i wygląd</a><a href="skroty.html">Skróty klawiszowe</a></div>
+      </div>
+      <a href="poradnik.html">Poradnik</a>
+      <a href="cena.html">Cena</a>
+      <a href="pytania.html">Pytania</a>
+      <a href="co-nowego.html">Co nowego</a>
     </nav>
+    <div class="flags" role="group" aria-label="Język"><a href="./" hreflang="pl" lang="pl" aria-label="Polski" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d4213d" d="M0 10h30v10H0z"/></svg></a><a href="../" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.5" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
+    <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <main id="main">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Lista zadań, która mieszka na pulpicie Windows</h1>
-        <p class="lead">Deskling startuje razem z Windowsem i staje w rogu ekranu. Wpisujesz zadanie, naciskasz Enter i wracasz do pracy. Przypomni o terminie, policzy czas pracy i nie zniknie pod oknami.</p>
-        <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo z Microsoft Store</a>
-        <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
+  <div class="hero" data-time="0" role="region" aria-roledescription="karuzela" aria-label="Dzień z Desklingiem">
+    <div class="scene" aria-hidden="true">
+      <div class="layer sun" data-speed="0.55"><i></i></div>
+      <svg class="layer far" data-speed="0.4" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 400V210c150-70 260-90 410-40s240 60 400-20 270-110 430-50 240 70 360 20v280z"/></svg>
+      <svg class="layer mid" data-speed="0.25" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 400V250c180 40 300 10 460-50s290-40 450 30 300 60 420 10 180-50 270-30v190z"/></svg>
+      <svg class="layer near" data-speed="0.1" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 400V320c220-60 420-40 640 0s420 40 620-10 240-40 340-20v110z"/></svg>
+    </div>
+    <div class="slides" aria-live="off">
+      <div class="slide" role="group" aria-roledescription="slajd" aria-label="1 / 5: Rano: lista">
+        <div class="wrap">
+          <div class="say">
+            <h1>Lista zadań, która mieszka na pulpicie Windows</h1>
+            <p>Włączasz komputer, a lista już stoi w rogu. Wpisujesz zadanie, naciskasz Enter i wracasz do pracy.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></div>
+            <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
+          </div>
+          <div class="stage n1">
+            <div class="win w1" data-depth="1"><img src="../img/pl-tasks-light.png" width="320" height="480" alt="Deskling z listą Praca" fetchpriority="high"></div>
+          </div>
+        </div>
       </div>
-      <div class="desk" role="img" aria-label="Pulpit Windows z listą zadań Deskling w prawym górnym rogu">
-        <img class="win" src="../img/pl-tasks-light.png" width="320" height="480" alt="">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="slide" role="group" aria-roledescription="slajd" aria-label="2 / 5: Przed południem: przypomnienia" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>O dziewiątej przypomni o fakturze</h2>
+            <p>Ustawiasz dzień i godzinę przy zadaniu. Windows pokaże powiadomienie, nawet gdy okno jest schowane.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn ghost" href="przypomnienia.html">Jak działają przypomnienia</a></div>
+            <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
+          </div>
+          <div class="stage n2">
+            <div class="win w1" data-depth="1"><img src="../img/pl-reminder.png" width="320" height="480" alt="Ustawianie przypomnienia" loading="lazy"></div><div class="win w2" data-depth="2"><img src="../img/pl-today.png" width="320" height="480" alt="Widok Na dziś" loading="lazy"></div>
+          </div>
+        </div>
       </div>
+      <div class="slide" role="group" aria-roledescription="slajd" aria-label="3 / 5: Po południu: minutnik" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>Dwadzieścia pięć minut na jedną rzecz</h2>
+            <p>Wybierasz zadanie i włączasz minutnik. Statystyki pokażą potem, na co poszedł tydzień.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn ghost" href="minutnik.html">Zobacz minutnik</a></div>
+            <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
+          </div>
+          <div class="stage n2">
+            <div class="win w1" data-depth="1"><img src="../img/pl-focus.png" width="240" height="330" alt="Minutnik skupienia, zostało 14:32" loading="lazy"></div><div class="win w2" data-depth="2"><img src="../img/pl-stats.png" width="320" height="480" alt="Statystyki tygodnia" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slajd" aria-label="4 / 5: Wieczorem: dodatki" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>Zegar, linki i dni do urlopu</h2>
+            <p>Małe okienka obok listy. Stawiasz je, gdzie chcesz, i zostają tam po restarcie.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn ghost" href="dodatki.html">Zobacz dodatki</a></div>
+            <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
+          </div>
+          <div class="stage n3">
+            <div class="win w1" data-depth="1"><img src="../img/pl-clock-digital.png" width="200" height="200" alt="Zegar cyfrowy z datą" loading="lazy"></div><div class="win w2" data-depth="2"><img src="../img/pl-countdown.png" width="240" height="220" alt="Odliczanie dni" loading="lazy"></div><div class="win w3" data-depth="3"><img src="../img/pl-links.png" width="280" height="240" alt="Szybkie linki" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slajd" aria-label="5 / 5: W nocy: pasek na górze" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>A pulpit może zostać pusty</h2>
+            <p>Od następnej wersji wszystko zmieści się na pasku u góry ekranu. Klikasz ikonkę i okno się wysuwa.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a><a class="btn ghost" href="pasek.html">Zobacz pasek</a></div>
+            <p class="facts">Za darmo · Windows 11 i 10 · Bez konta i logowania</p>
+          </div>
+          <div class="stage n1 with-bar">
+            <img class="strip" src="../img/pl-topbar.png" width="1100" height="32" alt="" loading="lazy"><div class="win w1" data-depth="1"><img src="../img/pl-calendar.png" width="290" height="430" alt="Kalendarz wysunięty z paska" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls wrap" hidden>
+      <button type="button" class="round" data-go="-1" aria-label="Poprzedni slajd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+      <div class="dots"><button type="button" data-slide="0" aria-label="Rano: lista" aria-current="true"></button><button type="button" data-slide="1" aria-label="Przed południem: przypomnienia"></button><button type="button" data-slide="2" aria-label="Po południu: minutnik"></button><button type="button" data-slide="3" aria-label="Wieczorem: dodatki"></button><button type="button" data-slide="4" aria-label="W nocy: pasek na górze"></button></div>
+      <button type="button" class="round" data-go="1" aria-label="Następny slajd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+      <button type="button" class="round play" data-play="Uruchom slajdy" data-pause="Zatrzymaj slajdy" aria-label="Zatrzymaj slajdy"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6v12M15 6v12"/><path class="p2" d="M9 6l9 6-9 6z"/></svg></button>
     </div>
   </div>
 
-  <section id="funkcje">
-    <div class="wrap split">
-      <div class="prose">
-        <h2>Zawsze w tym samym rogu</h2>
-        <p>Większość list zadań siedzi w karcie przeglądarki albo w oknie, które trzeba najpierw odszukać. Deskling uruchamia się razem z Windowsem i od razu staje w prawym górnym rogu głównego monitora, obok paska zadań, gdziekolwiek go trzymasz.</p>
-        <p>Przeciągnięte okno zapamiętuje miejsce i rozmiar. Przy dwóch monitorach pamięta osobne położenie dla każdego układu, a gdy odłączysz drugi ekran, wraca w widoczne miejsce, zamiast zgubić się poza nim.</p>
-        <h3>Na pulpicie, normalnie albo na wierzchu</h3>
-        <ul class="plain">
-          <li><strong>Na pulpicie.</strong> Pod innymi oknami, jak część tapety.</li>
-          <li><strong>Normalnie.</strong> Zachowuje się jak każde inne okno.</li>
-          <li><strong>Zawsze na wierzchu.</strong> Widać je nad wszystkim, co otworzysz.</li>
-        </ul>
-        <p>Przycisk w pasku okna przełącza małe okno w rogu na duże, z listami ułożonymi obok siebie. Drugie kliknięcie wraca do małego, dokładnie w poprzednie miejsce.</p>
-      </div>
-      <img class="shot" src="../img/pl-layers.png" width="320" height="480" loading="lazy"
-           alt="Menu okna Desklinga: położenie na pulpicie, normalnie albo zawsze na wierzchu, wielkość tekstu i dodatki">
-    </div>
-  </section>
-
-  <section class="alt" id="listy">
+  <section>
     <div class="wrap">
-      <div class="prose">
-        <h2>Wszystkie listy naraz, każda w swojej karcie</h2>
-        <p>Praca, dom, zakupy i projekty stoją jedna pod drugą. Każda lista ma własną kartę z licznikiem „2 z 6 zrobione” i może mieć ikonkę emoji. Listę, której teraz nie potrzebujesz, zwijasz jednym kliknięciem.</p>
-        <p>Zadania przeciągasz myszą, także z listy na listę. Odhaczone zjeżdżają na dół, a miotełka przy liczniku czyści zrobione z jednej listy. Ta w pasku okna sprząta wszystkie naraz, a Ctrl+Z cofa porządki.</p>
-      </div>
-      <img class="wide" src="../img/pl-big.png" width="760" height="420" loading="lazy"
-           alt="Duże okno Desklinga z listą Praca: zaległe zadanie, termin na jutro i zadanie powtarzane co tydzień">
-    </div>
-  </section>
-
-  <section id="przypomnienia">
-    <div class="wrap split flip">
-      <div class="prose">
-        <h2>Przypomnienia, które przychodzą na czas</h2>
-        <p>Kliknij zegar przy zadaniu albo naciśnij F4, wybierz dzień i godzinę. O tej porze Windows pokaże powiadomienie, także wtedy, gdy okno Desklinga jest schowane w zasobniku. Jeśli komputer był wyłączony, przypomnienie przyjdzie po jego włączeniu.</p>
-        <p>Szybkie przyciski ustawiają termin „za godzinę”, „jutro rano” albo „za tydzień”. Zaległe zadania dostają czerwony znak i słowo „Zaległe”, więc nie giną wśród reszty.</p>
-        <h3>Zadania, które wracają same</h3>
-        <p>Raport w każdy piątek, faktury co miesiąc, podlewanie kwiatów co tydzień. Odhaczasz zadanie, a następne czeka już z nową datą. Cofnięcie odhaczenia zabiera je z powrotem.</p>
-      </div>
-      <img class="shot" src="../img/pl-reminder.png" width="320" height="480" loading="lazy"
-           alt="Okienko przypomnienia: przyciski Za godzinę, Jutro rano, Za tydzień, pola dnia i godziny oraz powtarzanie">
-    </div>
-  </section>
-
-  <section class="alt" id="na-dzis">
-    <div class="wrap split">
-      <div class="prose">
-        <h2>Co na dziś, ze wszystkich list</h2>
-        <p>Przełącznik „Na dziś” nad listami pokazuje tylko zaległe zadania i te z dzisiejszym terminem. Dołożysz do nich każde inne zadanie: wystarczy kliknąć słoneczko na jego belce.</p>
-        <p>Lupka albo Ctrl+F szuka we wszystkich listach naraz, także w zwiniętych. Polskie znaki nie mają znaczenia, więc „faktura” znajdziesz, wpisując „fakt”.</p>
-      </div>
-      <div class="pair">
-        <img class="shot" src="../img/pl-today.png" width="320" height="480" loading="lazy" alt="Widok Na dziś: zaległe zadanie i dwa zadania oznaczone słoneczkiem z list Praca i Dom">
-        <img class="shot" src="../img/pl-search.png" width="320" height="480" loading="lazy" alt="Szukanie: po wpisaniu fakt zostaje zadanie Faktura dla klienta">
+      <h2>Co potrafi</h2>
+      <p class="lead">Deskling zaczął od listy zadań w rogu ekranu. Dziś ma obok niej jeszcze kilka narzędzi, które włączasz tylko wtedy, gdy są Ci potrzebne.</p>
+      <div class="tiles">
+        <a class="tile t-lists" href="listy.html">
+          <span class="pic"><img src="../img/pl-big.png" width="760" height="420" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Listy zadań</strong><span>Praca, dom i zakupy jedna pod drugą. Zwijasz to, czego teraz nie potrzebujesz.</span></span>
+        </a>
+        <a class="tile t-reminders" href="przypomnienia.html">
+          <span class="pic"><img src="../img/pl-reminder.png" width="320" height="480" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Przypomnienia</strong><span>Powiadomienie Windows o czasie i zadania, które wracają co dzień, co tydzień lub co miesiąc.</span></span>
+        </a>
+        <a class="tile t-focus" href="minutnik.html">
+          <span class="pic"><img src="../img/pl-focus.png" width="240" height="330" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Minutnik i statystyki</strong><span>Runda pracy nad jednym zadaniem, potem przerwa. Statystyki pokażą, na co poszedł tydzień.</span></span>
+        </a>
+        <a class="tile t-widgets" href="dodatki.html">
+          <span class="pic"><img src="../img/pl-countdown.png" width="240" height="220" loading="lazy" alt=""><img src="../img/pl-clock.png" width="200" height="200" loading="lazy" alt=""><img src="../img/pl-note.png" width="240" height="220" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Dodatki na pulpicie</strong><span>Zegar, szybkie linki, odliczanie dni, a wkrótce kalendarz i karteczki.</span></span>
+        </a>
+        <a class="tile t-bar" href="pasek.html">
+          <span class="pic"><img src="../img/pl-link-groups.png" width="280" height="330" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Pasek na górze ekranu</strong><em>Od następnej wersji</em><span>Skróty w grupach po lewej, lista, kalendarz i minutnik po prawej. Pulpit zostaje pusty.</span></span>
+        </a>
+        <a class="tile t-window" href="wyglad.html">
+          <span class="pic"><img src="../img/pl-tasks-dark.png" width="320" height="480" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Okno i wygląd</strong><span>Pod oknami, normalnie albo na wierzchu. Jasny lub ciemny motyw i tekst do 200%.</span></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="skupienie">
-    <div class="wrap split flip">
-      <div class="prose">
-        <h2>Minutnik skupienia i statystyki czasu</h2>
-        <p>Wybierasz zadanie z listy i włączasz minutnik. Pracujesz 15, 25, 45 albo 60 minut, potem robisz przerwę na 5, 10 albo 15. Koniec rundy ogłasza powiadomienie Windows i krótki dźwięk, a licznik pokazuje, ile rund masz za sobą dziś.</p>
-        <p>Minutnik ma trzy tarcze do wyboru: pierścień, kreski albo same cyfry. Stoi w osobnym okienku, które może zostać na wierzchu, kiedy pracujesz w innych programach.</p>
-        <h3>Gdzie naprawdę idzie czas</h3>
-        <p>Każda runda trafia do statystyk. Widzisz łączny czas dziś, w tym tygodniu i w tym miesiącu, wykres dzień po dniu oraz zadania i listy, nad którymi siedziałeś najdłużej.</p>
-      </div>
-      <div class="pair">
-        <img class="shot widget" src="../img/pl-focus.png" width="240" height="330" loading="lazy" alt="Minutnik skupienia: zostało 14:32, zadanie Przygotować slajdy na poniedziałek, dziś 2 rundy">
-        <img class="shot" src="../img/pl-stats.png" width="320" height="480" loading="lazy" alt="Statystyki tygodnia: 7 godzin 30 minut, 18 rund skupienia i wykres dzień po dniu">
-      </div>
+  <section class="alt">
+    <div class="wrap two">
+      <div><h2>Microsoft zamyka To Do</h2><p>Aplikacje To Do przestaną działać 30 czerwca 2027. Jest czas, żeby spokojnie wyjąć listy i wybrać, gdzie trafią.</p><p><a class="btn quiet" href="microsoft-to-do.html">Jak przenieść zadania</a></p></div>
+      <div><h2>Twoje zadania zostają na Twoim komputerze</h2><p>Nie zakładasz konta i nie wysyłasz zadań do chmury. Lista leży w pliku na Twoim dysku i działa bez internetu.</p><p><a class="btn quiet" href="prywatnosc.html">Polityka prywatności</a></p></div>
     </div>
   </section>
 
-  <section class="alt" id="dodatki">
+  <section class="see">
     <div class="wrap">
-      <div class="prose">
-        <h2>Dodatki na pulpicie</h2>
-        <p>Obok listy zadań możesz postawić małe okienka, które pomagają w pracy. Każde włączasz osobno w menu „Dodatki na pulpicie”, ustawiasz w dowolnym miejscu ekranu, a pineską decydujesz, czy stoi pod oknami, czy zawsze na wierzchu.</p>
-      </div>
-      <div class="gallery">
-        <figure>
-          <img src="../img/pl-clock.png" width="200" height="200" loading="lazy" alt="Zegar na pulpicie z klasyczną tarczą">
-          <figcaption><strong>Zegar.</strong> Trzy tarcze: klasyczna, z kreskami albo cyfrowa z datą.</figcaption>
-        </figure>
-        <figure>
-          <img src="../img/pl-links.png" width="280" height="240" loading="lazy" alt="Szybkie linki: Poczta, Projekty, Faktury 2026 i Kalendarz">
-          <figcaption><strong>Szybkie linki.</strong> Strony, programy, pliki i foldery pod jednym kliknięciem, z ikonami z Windowsa.</figcaption>
-        </figure>
-        <figure>
-          <img src="../img/pl-countdown.png" width="240" height="220" loading="lazy" alt="Odliczanie: Raport tygodniowy za 3 dni, Urodziny Ani za 5 dni, Urlop za 12 dni">
-          <figcaption><strong>Odliczanie.</strong> „Urlop za 12 dni” albo dni do terminu zadania z listy.</figcaption>
-        </figure>
-        <figure>
-          <img src="../img/pl-clock-digital.png" width="200" height="200" loading="lazy" alt="Zegar cyfrowy z datą w ciemnym motywie">
-          <figcaption><strong>Jasny lub ciemny.</strong> Dodatki biorą motyw i kolor akcentu z ustawień Desklinga.</figcaption>
-        </figure>
-      </div>
+      <h2>Dowiedz się więcej</h2>
+      <ul class="more"><li><a href="skroty.html"><strong>Skróty klawiszowe</strong><span>Win + Alt + T z dowolnego miejsca, F2, F4, Delete i strzałki.</span></a></li><li><a href="porownanie.html"><strong>Porównanie</strong><span>Czym różni się od Microsoft To Do i Karteczek, i kiedy lepiej wybrać coś innego.</span></a></li><li><a href="poradnik.html"><strong>Poradnik</strong><span>Każda funkcja opisana po kolei, prostym językiem.</span></a></li><li><a href="cena.html"><strong>Cena</strong><span>W becie wszystko za darmo. Sprawdź, co zostanie darmowe później.</span></a></li><li><a href="pytania.html"><strong>Pytania</strong><span>Najczęstsze pytania i co zrobić, gdy coś nie działa.</span></a></li><li><a href="co-nowego.html"><strong>Co nowego</strong><span>Każda zmiana od pierwszej wersji i to, nad czym teraz pracujemy.</span></a></li></ul>
     </div>
   </section>
-
-  <section id="nowosci">
-    <div class="wrap">
-      <div class="prose">
-        <p class="soon">Następna wersja, wkrótce w Microsoft Store</p>
-        <h2>Pasek na górze ekranu, kalendarz i karteczki</h2>
-        <p>Jeśli wolisz czysty pulpit, włącz w ustawieniach pasek na górze ekranu. Klikasz ikonkę i wysuwa się lista, kalendarz albo minutnik. Klikasz obok i okno znika. Pasek ma własne miejsce, więc inne programy zaczynają się pod nim.</p>
-        <p>Po lewej stoją Twoje szybkie linki. Pasek bierze kolor z paska zadań Windows albo z palety i może być przezroczysty.</p>
-      </div>
-      <div class="dropdown" role="img" aria-label="Pasek na górze ekranu z szybkimi linkami po lewej i ikonkami po prawej, a pod nim wysunięty kalendarz">
-        <img src="../img/pl-topbar.png" width="1100" height="32" loading="lazy" alt="">
-        <img src="../img/pl-calendar.png" width="290" height="430" loading="lazy" alt="">
-      </div>
-      <div class="fresh">
-        <figure>
-          <img src="../img/pl-calendar-year.png" width="290" height="430" loading="lazy" alt="Kalendarz Desklinga w widoku całego roku">
-          <figcaption><strong>Kalendarz.</strong> Terminy zadań i odliczania w widoku dnia, miesiąca albo roku. Zadanie dopiszesz, odhaczysz i poprawisz bez otwierania listy.</figcaption>
-        </figure>
-        <figure>
-          <img src="../img/pl-note.png" width="240" height="220" loading="lazy" alt="Żółta karteczka z listą rzeczy do zabrania">
-          <figcaption><strong>Karteczki.</strong> Piszesz i samo się zapisuje. Pięć kolorów, dowolne miejsce, pineska na wierzch.</figcaption>
-        </figure>
-        <figure>
-          <img src="../img/pl-priority.png" width="320" height="480" loading="lazy" alt="Lista Praca z kolorowymi chorągiewkami ważności przy zadaniach">
-          <figcaption><strong>Ważność zadań.</strong> Pilne, Ważne albo Kiedyś, także klawiszami 1, 2 i 3. Listę ułożysz od najpilniejszych.</figcaption>
-        </figure>
-        <figure>
-          <img src="../img/pl-colors.png" width="320" height="480" loading="lazy" alt="Ustawienia: motyw i paleta koloru wiodącego">
-          <figcaption><strong>Twój kolor.</strong> Kolor wiodący z Windowsa, z palety albo dowolny. Zbyt jasny Deskling przyciemni, żeby tekst dało się przeczytać.</figcaption>
-        </figure>
-      </div>
-      <p class="note"><a href="co-nowego.html">Zobacz wszystkie zmiany od pierwszej wersji</a></p>
-    </div>
-  </section>
-
-  <section class="alt" id="klawiatura">
-    <div class="wrap">
-      <h2>Wygodnie z klawiatury</h2>
-      <p class="prose">Ręce masz na klawiaturze, więc każda czynność ma swój klawisz. Mysz jest opcjonalna.</p>
-      <dl class="keys">
-        <div><dt>Pokaż Desklinga z każdego miejsca</dt><dd><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></dd></div>
-        <div><dt>Dodaj zadanie</dt><dd><kbd>Enter</kbd></dd></div>
-        <div><dt>Odhacz zadanie</dt><dd><kbd>Spacja</kbd></dd></div>
-        <div><dt>Popraw zadanie</dt><dd><kbd>F2</kbd></dd></div>
-        <div><dt>Ustaw przypomnienie</dt><dd><kbd>F4</kbd></dd></div>
-        <div><dt>Usuń zadanie</dt><dd><kbd>Delete</kbd></dd></div>
-        <div><dt>Cofnij</dt><dd><kbd>Ctrl</kbd> + <kbd>Z</kbd></dd></div>
-        <div><dt>Przesuń wyżej lub niżej</dt><dd><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dd></div>
-        <div><dt>Szukaj we wszystkich listach</dt><dd><kbd>Ctrl</kbd> + <kbd>F</kbd></dd></div>
-        <div><dt>Większy lub mniejszy tekst</dt><dd><kbd>Ctrl</kbd> + <kbd>+</kbd> <kbd>−</kbd></dd></div>
-      </dl>
-      <p class="note">Skrót, który wywołuje Desklinga, zmienisz w ustawieniach. Jeśli wybrana kombinacja jest zajęta przez inny program, aplikacja od razu to powie.</p>
-    </div>
-  </section>
-
-  <section id="wyglad">
-    <div class="wrap split">
-      <div class="prose">
-        <h2>Wygląda jak Windows, ustawisz po swojemu</h2>
-        <p>Deskling bierze z Windowsa jasny albo ciemny motyw, kolor akcentu i język. Każde z tych ustawień możesz zmienić pod kołem zębatym.</p>
-        <ul class="plain">
-          <li><strong>Wielkość tekstu</strong> od 85 do 200%, z plusem i minusem albo przez Ctrl i kółko myszy.</li>
-          <li><strong>Dyktowanie.</strong> Mikrofon przy polu „Dodaj zadanie” włącza dyktowanie Windowsa, a mikrofon wybierasz w ustawieniach Desklinga.</li>
-          <li><strong>Emoji</strong> w zadaniach i jako ikonki list, z panelu emoji Windowsa.</li>
-          <li><strong>Przezroczystość tła</strong> od 70 do 100% i zwijanie okna do samego paska.</li>
-        </ul>
-      </div>
-      <div class="pair">
-        <img class="shot" src="../img/pl-tasks-dark.png" width="320" height="480" loading="lazy" alt="Deskling w ciemnym motywie">
-        <img class="shot" src="../img/pl-settings.png" width="320" height="480" loading="lazy" alt="Ustawienia Desklinga: motyw, wielkość tekstu i przezroczystość">
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="kosz">
-    <div class="wrap split flip">
-      <div class="prose">
-        <h2>Usunięte zadanie da się odzyskać</h2>
-        <p>Pomyłkę z ostatniej chwili cofasz przez Ctrl+Z albo przycisk „Cofnij” na pasku, który pojawia się na 5 sekund. Starsze usunięte zadania czekają w koszu przez 30 dni, pogrupowane według list, z których pochodzą. Jednym kliknięciem wracają na swoje miejsce.</p>
-        <p>Całe listy zapiszesz też do pliku i wczytasz z powrotem, na przykład przed reinstalacją systemu. Import dokłada listy do tych, które już masz, zamiast je nadpisywać.</p>
-      </div>
-      <img class="shot" src="../img/pl-trash.png" width="320" height="480" loading="lazy"
-           alt="Kosz z zadaniami pogrupowanymi według list Praca i Dom, z informacją, za ile dni znikną">
-    </div>
-  </section>
-
-  <section id="prywatnosc">
-    <div class="wrap prose">
-      <h2>Twoje zadania zostają na Twoim komputerze</h2>
-      <p>Deskling nie ma konta, chmury ani śledzenia i niczego nie wysyła przez internet. Każda zmiana od razu trafia do pliku w folderze aplikacji na Twoim komputerze, więc lista przetrwa restart.</p>
-      <p><a href="../privacy.html">Przeczytaj politykę prywatności</a></p>
-    </div>
-  </section>
-
-  <section class="alt" id="cena">
-    <div class="wrap prose">
-      <h2>Za darmo, w becie wszystko odblokowane</h2>
-      <p>Deskling jest w Microsoft Store za darmo i bez reklam. Później pojawi się Deskling Pro, niewielka roczna subskrypcja za mniej więcej tyle, co jedna kawa.</p>
-      <p>Dopóki Deskling jest w becie, każda funkcja jest dostępna dla wszystkich, także te, które później trafią do Pro: wiele list, przypomnienia, zadania cykliczne, minutnik i dodatki na pulpicie. Po wejściu Pro podstawa zostaje darmowa: dodawanie, odhaczanie, edycja i kolejność zadań, jasny i ciemny motyw oraz start z Windowsem.</p>
-    </div>
-  </section>
-
-  <section id="plany">
-    <div class="wrap">
-      <h2>Co dalej</h2>
-      <p class="prose">Deskling to pierwszy z rodziny małych narzędzi na pulpit, które działają w jednej aplikacji. Nowe rzeczy przychodzą w aktualizacjach ze Store mniej więcej co tydzień lub dwa.</p>
-      <div class="road">
-        <div><h3>Następna wersja</h3><p>Pasek na górze ekranu, kalendarz, karteczki i ważność zadań. Pracujemy nad nią teraz.</p></div>
-        <div><h3>Kolejne desklingi</h3><p>Następne małe okienka do pracy, w tej samej aplikacji i z tymi samymi ustawieniami.</p></div>
-        <div><h3>Deskling Pro</h3><p>Jedna subskrypcja na wszystkie obecne i przyszłe desklingi, kupowana przez Microsoft Store.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="pytania">
-    <div class="wrap prose">
-      <h2>Najczęstsze pytania</h2>
-      <details>
-        <summary>Czy Deskling jest naprawdę darmowy?</summary>
-        <p>Tak. Pobierasz go z Microsoft Store bez opłat, nie ma reklam ani okresu próbnego, który się kończy. W becie działają nawet funkcje planowane do Pro.</p>
-      </details>
-      <details>
-        <summary>Na jakim Windowsie działa?</summary>
-        <p>Na Windows 11 i Windows 10 (wersja 1903 lub nowsza), na komputerach 64-bitowych.</p>
-      </details>
-      <details>
-        <summary>Czym różni się od Karteczek samoprzylepnych?</summary>
-        <p>Karteczki służą do swobodnych notatek. Deskling jest zrobiony do zadań: każda linia ma kwadracik do odhaczenia, zadanie może mieć termin z powiadomieniem i powtarzać się, a minutnik liczy czas pracy nad nim. Lista zawsze stoi w tym samym miejscu ekranu.</p>
-      </details>
-      <details>
-        <summary>Czy przypomnienia działają, gdy okno jest zamknięte?</summary>
-        <p>Tak, jeśli Deskling działa w tle. Krzyżyk w pasku chowa okno do zasobnika obok zegara, a przypomnienia i minutnik działają dalej. Całkowicie zamykasz aplikację z menu ikony w zasobniku.</p>
-      </details>
-      <details>
-        <summary>Czy potrzebuję internetu albo konta?</summary>
-        <p>Nie. Deskling działa w pełni offline i nigdy nie prosi o logowanie.</p>
-      </details>
-      <details>
-        <summary>Czy przeniosę zadania z Microsoft To Do?</summary>
-        <p>Tak, od następnej wersji. Deskling wczyta plik JSON albo CSV z listami, terminami, gwiazdkami i krokami.</p>
-      </details>
-      <details>
-        <summary>Jak wyłączyć start z Windowsem?</summary>
-        <p>W ustawieniach Desklinga, w grupie „Ogólne”, jest przełącznik „Uruchamiaj razem z Windowsem”. Pokazuje prawdziwy stan, więc zgadza się z tym, co widzisz w Menedżerze zadań na karcie Aplikacje autostartu.</p>
-      </details>
-      <details>
-        <summary>Gdzie zapisują się moje zadania?</summary>
-        <p>W folderze danych aplikacji w Twoim profilu Windows. Odinstalowanie Desklinga usuwa też ten folder, więc przed reinstalacją zapisz listy do pliku z menu „Więcej”.</p>
-      </details>
-      <details>
-        <summary>Jak dostać nową wersję?</summary>
-        <p>Microsoft Store aktualizuje Desklinga sam. Numer wersji i informację, czy masz wersję ze sklepu, znajdziesz na dole ustawień. Co się zmieniło, opisujemy na stronie <a href="co-nowego.html">Co nowego</a>.</p>
-      </details>
-      <details>
-        <summary>Kto robi Desklinga?</summary>
-        <p>SuroCrave, mały niezależny wydawca z Polski. Pytania, błędy i pomysły chętnie przyjmujemy pod adresem <a href="mailto:szapiel104@gmail.com">szapiel104@gmail.com</a>.</p>
-      </details>
-    </div>
-  </section>
-
   <section class="cta">
     <div class="wrap">
       <h2>Postaw zadania tam, gdzie je widać</h2>
       <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
-      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Pobierz za darmo z Microsoft Store</a>
+      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 SuroCrave, Michał Szapiel</span>
-    <a href="../privacy.html">Polityka prywatności</a>
-    <a href="co-nowego.html">Co nowego</a>
-    <a href="mailto:szapiel104@gmail.com">Kontakt</a>
-    <a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl">Deskling w Microsoft Store</a>
-    <a href="../" hreflang="en" lang="en">English version</a>
-    <p class="marks">Microsoft i Windows to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p>
+    <div class="foot">
+      <div><h2>Funkcje</h2><ul><li><a href="listy.html">Listy zadań</a></li><li><a href="przypomnienia.html">Przypomnienia</a></li><li><a href="minutnik.html">Minutnik i statystyki</a></li><li><a href="dodatki.html">Dodatki na pulpicie</a></li><li><a href="pasek.html">Pasek na górze ekranu</a></li><li><a href="wyglad.html">Okno i wygląd</a></li><li><a href="skroty.html">Skróty klawiszowe</a></li></ul></div>
+      <div><h2>Pomoc</h2><ul><li><a href="poradnik.html">Poradnik</a></li><li><a href="pytania.html">Pytania</a></li><li><a href="microsoft-to-do.html">Przenosiny z Microsoft To Do</a></li><li><a href="porownanie.html">Porównanie</a></li><li><a href="mailto:szapiel104@gmail.com">Kontakt</a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="cena.html">Cena</a></li><li><a href="co-nowego.html">Co nowego</a></li><li><a href="prywatnosc.html">Prywatność</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Deskling w Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></li></ul></div>
+    </div>
+    <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows i Outlook to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p></div>
   </div>
 </footer>
+<a class="to-top" href="#top" aria-label="Wróć na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
+<div class="cookies" role="region" aria-label="Informacja o ciasteczkach" hidden>
+  <p>Ta strona nie używa ciasteczek i nikogo nie śledzi. Zapamiętamy tylko to, że zamykasz tę informację. <a href="prywatnosc.html">Prywatność</a></p>
+  <button type="button" class="btn btn-small">Rozumiem</button>
+</div>
 </body>
 </html>

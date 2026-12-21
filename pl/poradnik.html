@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+<!-- Buduje scripts/site-build.mjs. Treść zmieniaj w scripts/site/, nie tutaj. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poradnik Desklinga: jak działa każda funkcja</title>
+<meta name="description" content="Jak używać Desklinga: dodawanie zadań, listy, przypomnienia, minutnik, dodatki na pulpicie, pasek na górze, kopia zadań i skróty klawiszowe.">
+<link rel="canonical" href="https://szapiel104.github.io/deskling-site/pl/poradnik.html">
+<link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/guide.html">
+<link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/poradnik.html">
+<link rel="alternate" hreflang="x-default" href="https://szapiel104.github.io/deskling-site/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskling">
+<meta property="og:title" content="Poradnik Desklinga: jak działa każda funkcja">
+<meta property="og:description" content="Jak używać Desklinga: dodawanie zadań, listy, przypomnienia, minutnik, dodatki na pulpicie, pasek na górze, kopia zadań i skróty klawiszowe.">
+<meta property="og:url" content="https://szapiel104.github.io/deskling-site/pl/poradnik.html">
+<meta property="og:image" content="https://szapiel104.github.io/deskling-site/img/og-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-256.png">
+<link rel="stylesheet" href="../style.css?v=365b83ea">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../site.js?v=493563e7" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Deskling","item":"https://szapiel104.github.io/deskling-site/pl/"},{"@type":"ListItem","position":2,"name":"Poradnik","item":"https://szapiel104.github.io/deskling-site/pl/poradnik.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Deskling, strona główna">
+      <svg class="mark" viewBox="0 0 88 92" aria-hidden="true"><path d="M7 0h29c17 0 33 10 41 27H0V7a7 7 0 0 1 7-7z"/><path d="M0 32.5h79.5a46 46 0 0 1 0 27H0z"/><path d="M0 65h77c-8 17-24 27-41 27H7a7 7 0 0 1-7-7z"/></svg>
+      Deskling
+    </a>
+    <nav id="menu" aria-label="Główna">
+      <div class="drop">
+        <button type="button" aria-expanded="false" aria-controls="menu-features">Funkcje<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.500 3.500 3.500-3.500"/></svg></button>
+        <div id="menu-features"><a href="listy.html">Listy zadań</a><a href="przypomnienia.html">Przypomnienia</a><a href="minutnik.html">Minutnik i statystyki</a><a href="dodatki.html">Dodatki na pulpicie</a><a href="pasek.html">Pasek na górze ekranu</a><a href="wyglad.html">Okno i wygląd</a><a href="skroty.html">Skróty klawiszowe</a></div>
+      </div>
+      <a href="poradnik.html" aria-current="page">Poradnik</a>
+      <a href="cena.html">Cena</a>
+      <a href="pytania.html">Pytania</a>
+      <a href="co-nowego.html">Co nowego</a>
+    </nav>
+    <div class="flags" role="group" aria-label="Język"><a href="poradnik.html" hreflang="pl" lang="pl" aria-label="Polski" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d4213d" d="M0 10h30v10H0z"/></svg></a><a href="../guide.html" hreflang="en" lang="en" aria-label="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.5" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
+    <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Jesteś tutaj"><a href="./">Deskling</a><span aria-hidden="true">/</span><span aria-current="page">Poradnik</span></nav>
+      <h1>Poradnik</h1>
+      <p class="lead">Ten sam poradnik masz w ustawieniach aplikacji. Pasek na górze, kalendarz, karteczki, ważność zadań i przenosiny z To Do pojawią się w następnej wersji.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap guide">
+      <nav class="toc" aria-label="Spis treści"><ol><li><a href="#t1">Na start</a></li><li><a href="#t2">Dodawanie zadań</a></li><li><a href="#t3">Praca z zadaniami</a></li><li><a href="#t4">Listy</a></li><li><a href="#t5">Przypomnienia i zadania powtarzane</a></li><li><a href="#t6">Okno</a></li><li><a href="#t7">Położenie okna</a></li><li><a href="#t8">Wielkość tekstu i wygląd</a></li><li><a href="#t9">Dodatki na pulpicie</a></li><li><a href="#t10">Pasek na górze ekranu</a></li><li><a href="#t11">Minutnik skupienia</a></li><li><a href="#t12">Ustawienia ogólne</a></li><li><a href="#t13">Kopia zadań</a></li><li><a href="#t14">Przenosiny z Microsoft To Do</a></li><li><a href="#t15">Skróty klawiszowe</a></li></ol></nav>
+      <div class="prose">
+        <article id="t1"><h2>Na start</h2><p>Deskling to lista zadań, która mieszka na pulpicie. Startuje razem z Windowsem i stoi tam, gdzie ją zostawisz.</p><ul class="plain"><li>Wpisz zadanie w pole „Dodaj zadanie” na dole i naciśnij <kbd>Enter</kbd>.</li><li>Kliknij kwadracik, gdy skończysz. Zrobione zadanie się przekreśli.</li><li>Z dowolnego miejsca w Windowsie wywołasz Deskling skrótem <kbd>Win+Alt+T</kbd>. Kursor od razu stoi w polu „Dodaj zadanie”.</li></ul><p>Wszystko zapisuje się samo, od razu, tylko na Twoim komputerze.</p></article>
+        <article id="t2"><h2>Dodawanie zadań</h2><ul class="plain"><li><kbd>Enter</kbd> dodaje zadanie, <kbd>Esc</kbd> czyści pole.</li><li>Buźka obok pola otwiera panel emoji Windowsa.</li><li>Mikrofon włącza dyktowanie Windowsa (to samo co <kbd>Win+H</kbd>). Mówisz, a tekst sam się wpisuje. Mikrofon wybierzesz w ustawieniach, w dziale „Zadania”.</li><li>Lupka obok „Wszystko / Na dziś” albo <kbd>Ctrl+F</kbd> szuka we wszystkich listach, także zwiniętych. Wielkość liter i polskie znaki nie mają znaczenia. <kbd>Esc</kbd> zamyka szukanie.</li><li>Słoneczko przy zadaniu oznacza je „na dziś”: dostaje ramkę w kolorze aplikacji i trafia do widoku „Na dziś”. Niezrobione zostaje tam też w kolejne dni, a drugie kliknięcie zdejmuje oznaczenie.</li><li>Pod ostatnim zadaniem każdej listy jest przerywana belka „+ Dodaj zadanie”. Kliknięcie otwiera w tym miejscu pole. <kbd>Enter</kbd> albo zielony przycisk ze strzałką dodaje zadanie, a pole zostaje otwarte na kolejne. <kbd>Esc</kbd> je zamyka.</li></ul></article>
+        <article id="t3"><h2>Praca z zadaniami</h2><ul class="plain"><li>Odhaczanie: kliknij kwadracik. Zrobione zadania mogą same zjeżdżać na dół listy (do włączenia w ustawieniach).</li><li>Zmiana treści: kliknij dwa razy w tekst, naciśnij <kbd>F2</kbd> albo kliknij ołówek. <kbd>Enter</kbd> zapisuje, <kbd>Esc</kbd> anuluje.</li><li>Usuwanie: kosz przy zadaniu albo klawisz <kbd>Delete</kbd>. Przez 5 sekund na dole widać „Cofnij”, a <kbd>Ctrl+Z</kbd> też przywraca zadanie.</li><li>Kolejność: chwyć kropki po lewej stronie zadania i przeciągnij. Z klawiatury: <kbd>Alt+↑</kbd> i <kbd>Alt+↓</kbd>.</li><li>Zadanie przeciągniesz też na inną listę.</li><li>„Wyczyść zrobione” pod listą usuwa naraz wszystkie odhaczone zadania tej listy.</li><li>Ważność: chorągiewka przy zadaniu albo klawisze <kbd>1</kbd> pilne, <kbd>2</kbd> ważne, <kbd>3</kbd> kiedyś, <kbd>0</kbd> bez oznaczenia. W menu listy jest „Ułóż według ważności”.</li></ul></article>
+        <article id="t4"><h2>Listy</h2><ul class="plain"><li>Plus w górnym pasku tworzy nową listę. Wszystkie listy stoją jedna pod drugą, każda w swojej karcie.</li><li>Kliknięcie nazwy listy zwija ją albo rozwija.</li><li>Trzy kropki przy liście: zmiana nazwy, ikonka (emoji), przesunięcie wyżej lub niżej i usunięcie listy. Usuwanie trzeba potwierdzić drugim kliknięciem.</li><li>Przy każdej liście widać, ile zadań już zrobiono, na przykład „2 z 5”.</li></ul></article>
+        <article id="t5"><h2>Przypomnienia i zadania powtarzane</h2><ul class="plain"><li>Najedź na zadanie i kliknij zegar albo naciśnij <kbd>F4</kbd>.</li><li>Wybierz szybko „Za godzinę”, „Jutro rano” albo „Za tydzień”, albo ustaw dzień i godzinę.</li><li>„Powtarzanie”: codziennie, co tydzień albo co miesiąc. Gdy odhaczysz takie zadanie, Deskling od razu założy następne. Cofnięcie odhaczenia je zabiera.</li><li>O czasie Windows pokaże powiadomienie, także wtedy, gdy okno Desklinga jest schowane.</li><li>Termin widać pod treścią zadania. Zadania po terminie mają ikonkę ostrzeżenia i słowo „Zaległe”.</li><li>Nad listami jest przełącznik „Wszystko / Na dziś”. „Na dziś” pokazuje z każdej listy tylko dzisiejsze i zaległe zadania. Aplikacja pamięta wybór także po ponownym uruchomieniu.</li><li>Kliknięcie terminu pozwala go zmienić albo usunąć.</li></ul></article>
+        <article id="t6"><h2>Okno</h2><ul class="plain"><li>Przesuwanie: chwyć górny pasek i przeciągnij. Rozmiar zmienisz, ciągnąc za krawędź okna. Deskling pamięta miejsce osobno dla każdego układu monitorów.</li><li>Dwuklik w górny pasek zwija okno do samego paska. Drugi dwuklik je rozwija.</li><li>— chowa okno, □ rozkłada je na cały ekran (listy stają wtedy obok siebie), a × zamyka okno. Deskling dalej działa w zasobniku przy zegarze Windowsa, więc przypomnienia przychodzą.</li><li>Okno wróci po kliknięciu ikony w zasobniku albo po <kbd>Win+Alt+T</kbd>. Całkowicie wyłączysz Deskling, wybierając „Zakończ” w menu ikony w zasobniku.</li><li>Przy edycji zadania (dwuklik albo F2) obok pola jest buźka: dopiszesz emoji na końcu nazwy.</li><li>Miotełka w górnym pasku usuwa odhaczone zadania ze wszystkich list naraz, miotełka przy liczniku listy tylko z tej listy. <kbd>Ctrl+Z</kbd> albo „Cofnij” przywraca je wszystkie.</li><li>Statystyki (menu „…” → Statystyki) pokazują czas z minutnika skupienia: dziś, w tym tygodniu i w tym miesiącu, oraz zadania, nad którymi pracowałeś najdłużej. Liczy się każda skończona runda i czas przed „Od nowa”.</li><li>Usunięte zadania trafiają do kosza (ikonka w górnym pasku). Tam przywrócisz je jednym kliknięciem. Po 30 dniach znikają na zawsze.</li><li>Trzy kropki w górnym pasku: położenie okna, wielkość tekstu, dodatki na pulpicie, kopia zadań.</li></ul></article>
+        <article id="t7"><h2>Położenie okna</h2><ul class="plain"><li>„Na pulpicie, pod oknami”: Deskling leży na pulpicie jak naklejka, a inne programy go zasłaniają.</li><li>„Normalnie”: zachowuje się jak zwykłe okno.</li><li>„Zawsze na wierzchu”: zawsze widać go nad innymi oknami.</li></ul><p>To samo ustawisz osobno dla zegara, szybkich linków i minutnika.</p></article>
+        <article id="t8"><h2>Wielkość tekstu i wygląd</h2><ul class="plain"><li>Wielkość tekstu zadań: plus i minus w menu „Więcej”, w ustawieniach albo skrótami <kbd>Ctrl++</kbd>, <kbd>Ctrl+-</kbd> i <kbd>Ctrl+0</kbd>. Działa też <kbd>Ctrl</kbd> z kółkiem myszy.</li><li>Motyw: jak w Windowsie, jasny albo ciemny.</li><li>Kolor wiodący: z ustawień Windowsa albo własny, z palety lub dowolny. Jeśli tekst byłby nieczytelny, Deskling lekko go przyciemni albo rozjaśni.</li><li>Krycie tła: suwak w ustawieniach (od 70 do 100%). Im mniej, tym bardziej prześwituje pulpit.</li></ul></article>
+        <article id="t9"><h2>Dodatki na pulpicie</h2><p>Włączasz je w ustawieniach: każdy ma swój dział po lewej stronie. Każdy dodatek to osobne okienko: przeciągniesz je w dowolne miejsce i zmienisz mu rozmiar.</p><ul class="plain"><li>Zegar: trzy tarcze do wyboru (klasyczna, kreski, cyfrowa).</li><li>Szybkie linki: strony, programy, pliki i foldery pod jednym kliknięciem. Dodajesz je w ustawieniach. Tam też zmienisz im nazwę, kolejność albo je usuniesz.</li><li>Grupy linków: w dziale „Szybkie linki” kliknij „Nowa grupa”, wpisz nazwę i wybierz kolor, a potem przenieś do niej linki przyciskiem z folderem. Grupę zwijasz kliknięciem w nazwę, a strzałka obok otwiera wszystkie jej linki naraz, gdy potwierdzisz.</li><li>Minutnik skupienia: opisany niżej.</li><li>Odliczanie: ile dni zostało do urlopu, świąt albo terminu zadania. W ustawieniach wpisujesz nazwę i dzień albo wybierasz zadanie z terminem. Dzień i jutro są w ramce.</li></ul><p>Pineska w okienku dodatku przypina je zawsze na wierzchu. Wciśnięta jest zielona i widać ją cały czas, a po odpięciu okienko zachowuje się jak zwykłe okno. Trzy kropki otwierają ustawienia dodatku, a krzyżyk go chowa.</p><ul class="plain"><li>Kalendarz pokazuje miesiąc z terminami zadań. Kliknij dzień, żeby zobaczyć, co wtedy, albo dopisać zadanie. Kliknięcie zadania pokazuje je na liście.</li><li>Karteczki: menu „Więcej” → „Nowa karteczka”. Tekst zapisuje się sam. Krzyżyk tylko chowa karteczkę, a wraca się do niej w ustawieniach. Usuniesz ją też tylko tam.</li></ul></article>
+        <article id="t10"><h2>Pasek na górze ekranu</h2><p>Pasek na górze ekranu włączysz w ustawieniach, w dziale „Pasek na górze”. Ikonka wysuwa listę, kalendarz, karteczki albo inny dodatek, a drugie kliknięcie albo kliknięcie gdziekolwiek obok go chowa. Dopóki pasek jest włączony, na pulpicie nic nie stoi. Gdy go wyłączysz, okna wrócą na swoje miejsca.</p><p>Po lewej stronie paska stoją Twoje szybkie linki, także w grupach. Strony mają swoje ikonki. Deskling pobiera je raz, a w dziale „Szybkie linki” możesz to wyłączyć. Gdy linków jest więcej niż miejsca, przewiniesz je kółkiem myszy. Obok nich stoi najbliższe zadanie na dziś. W ustawieniach wybierzesz też kolor paska i czy ma być przezroczysty. Gdy oglądasz film albo grasz na pełnym ekranie, pasek usuwa się sam.</p><p>Gdy działa minutnik, przy jego ikonce na pasku widać czas do końca. Kliknięcie otwiera całe okienko, a krzyżyk tylko je chowa i czas leci dalej.</p></article>
+        <article id="t11"><h2>Minutnik skupienia</h2><ul class="plain"><li>Wybierz zadanie z listy w minutniku (albo zostaw „Bez zadania”) i kliknij „Start”.</li><li>Po czasie pracy Windows da znać i zacznie się przerwa. Po przerwie dostaniesz kolejne powiadomienie.</li><li>„Pauza” zatrzymuje odliczanie, a „Od nowa” zaczyna od początku. W czasie przerwy zamiast tego jest „Pomiń”.</li><li>Licznik „Dziś” pokazuje, ile rund pracy masz dziś za sobą.</li><li>W ustawieniach wybierzesz wygląd (pierścień, kreski albo same cyfry), długość pracy (15, 25, 45 lub 60 minut) i przerwy (5, 10 lub 15 minut).</li></ul></article>
+        <article id="t12"><h2>Ustawienia ogólne</h2><ul class="plain"><li>Język: jak w Windowsie, polski albo angielski.</li><li>Uruchamiaj razem z Windowsem: Deskling wstanie sam po włączeniu komputera. Jeśli wyłączysz to w Menedżerze zadań, ustawienia to pokażą.</li><li>Przenoś zrobione na dół listy.</li><li>Skrót klawiszowy: kliknij przycisk ze skrótem i naciśnij nową kombinację. Jeśli zajmuje ją inny program, Deskling o tym powie.</li><li>Godziny: 12-godzinne (2:30 PM) albo 24-godzinne (14:30), wszędzie tak samo.</li></ul></article>
+        <article id="t13"><h2>Kopia zadań</h2><ul class="plain"><li>Menu „Więcej” → „Eksportuj do pliku…” zapisuje wszystkie listy do jednego pliku.</li><li>„Importuj z pliku…” dokłada listy z kopii do obecnych. Niczego nie nadpisuje.</li></ul><p>Warto zrobić kopię przed przenosinami na inny komputer.</p><p>W kopii są też karteczki.</p></article>
+        <article id="t14"><h2>Przenosiny z Microsoft To Do</h2><p>Microsoft zamyka To Do 30 czerwca 2027. Zadania możesz przenieść do Desklinga z pliku.</p><ul class="plain"><li>Masz klasyczny Outlook na Windows: Plik → Otwórz i eksportuj → Importuj/Eksportuj → Eksportuj do pliku → Wartości rozdzielane przecinkami → folder Zadania.</li><li>Masz program, który eksportuje To Do: zapisz plik JSON albo CSV.</li><li>Microsoft zapowiedział własny eksport, ale nie podał jeszcze jego formatu. Dodamy go, gdy się pojawi.</li></ul><p>Przechodzą listy, zadania, terminy, gwiazdki (jako „Ważne”), powtarzanie codzienne, tygodniowe i miesięczne oraz nieskończone kroki, każdy jako osobne zadanie. Notatki i załączniki zostają w pliku. Twoich obecnych zadań nic nie nadpisze.</p></article>
+        <article id="t15"><h2>Skróty klawiszowe</h2><ul class="plain"><li><kbd>Win+Alt+T</kbd>: pokaż Deskling i dodaj zadanie</li><li><kbd>Enter</kbd> / <kbd>Esc</kbd>: dodaj zadanie / wyczyść pole</li><li><kbd>F2</kbd>: zmień treść zadania</li><li><kbd>F4</kbd>: przypomnienie</li><li><kbd>Delete</kbd>: usuń zadanie, <kbd>Ctrl+Z</kbd>: cofnij</li><li><kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd>: przesuń zadanie</li><li><kbd>Ctrl++</kbd> / <kbd>Ctrl+-</kbd> / <kbd>Ctrl+0</kbd>: wielkość tekstu</li><li><kbd>Esc</kbd> w koszu i statystykach: powrót do zadań</li><li><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>0</kbd>: ważność zadania</li></ul></article>
+      </div>
+    </div>
+  </section>
+  <section class="see">
+    <div class="wrap">
+      <h2>Zobacz też</h2>
+      <ul class="more"><li><a href="pytania.html"><strong>Pytania</strong><span>Najczęstsze pytania i co zrobić, gdy coś nie działa.</span></a></li><li><a href="skroty.html"><strong>Skróty klawiszowe</strong><span>Win + Alt + T z dowolnego miejsca, F2, F4, Delete i strzałki.</span></a></li><li><a href="co-nowego.html"><strong>Co nowego</strong><span>Każda zmiana od pierwszej wersji i to, nad czym teraz pracujemy.</span></a></li></ul>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Postaw zadania tam, gdzie je widać</h2>
+      <p class="lead">Za darmo z Microsoft Store, gotowe w minutę.</p>
+      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Pobierz za darmo z Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h2>Funkcje</h2><ul><li><a href="listy.html">Listy zadań</a></li><li><a href="przypomnienia.html">Przypomnienia</a></li><li><a href="minutnik.html">Minutnik i statystyki</a></li><li><a href="dodatki.html">Dodatki na pulpicie</a></li><li><a href="pasek.html">Pasek na górze ekranu</a></li><li><a href="wyglad.html">Okno i wygląd</a></li><li><a href="skroty.html">Skróty klawiszowe</a></li></ul></div>
+      <div><h2>Pomoc</h2><ul><li><a href="poradnik.html">Poradnik</a></li><li><a href="pytania.html">Pytania</a></li><li><a href="microsoft-to-do.html">Przenosiny z Microsoft To Do</a></li><li><a href="porownanie.html">Porównanie</a></li><li><a href="mailto:szapiel104@gmail.com">Kontakt</a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="cena.html">Cena</a></li><li><a href="co-nowego.html">Co nowego</a></li><li><a href="prywatnosc.html">Prywatność</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=pl-pl" target="_blank" rel="noopener">Deskling w Microsoft Store<span class="sr"> (otwiera się w nowej karcie)</span></a></li></ul></div>
+    </div>
+    <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows i Outlook to znaki towarowe grupy Microsoft. Deskling jest od niej niezależny.</p></div>
+  </div>
+</footer>
+<a class="to-top" href="#top" aria-label="Wróć na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
+<div class="cookies" role="region" aria-label="Informacja o ciasteczkach" hidden>
+  <p>Ta strona nie używa ciasteczek i nikogo nie śledzi. Zapamiętamy tylko to, że zamykasz tę informację. <a href="prywatnosc.html">Prywatność</a></p>
+  <button type="button" class="btn btn-small">Rozumiem</button>
+</div>
+</body>
+</html>

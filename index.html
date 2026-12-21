@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
+<!-- Buduje scripts/site-build.mjs. Treść zmieniaj w scripts/site/, nie tutaj. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deskling: a to-do list widget for your Windows desktop</title>
-<meta name="description" content="A free to-do list in the corner of your Windows 11 or 10 desktop, with reminders, repeating tasks, a focus timer, time stats and a desktop clock. No account.">
+<title>Deskling: a free to-do list for your Windows desktop</title>
+<meta name="description" content="A free to-do list in the corner of your Windows 11 or 10 desktop: reminders, repeating tasks, a focus timer, statistics and a desktop clock. No account.">
 <link rel="canonical" href="https://szapiel104.github.io/deskling-site/">
 <link rel="alternate" hreflang="en" href="https://szapiel104.github.io/deskling-site/">
 <link rel="alternate" hreflang="pl" href="https://szapiel104.github.io/deskling-site/pl/">
@@ -12,360 +13,196 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Deskling">
 <meta property="og:title" content="Deskling: a to-do list that lives on your Windows desktop">
-<meta property="og:description" content="Reminders, a focus timer, time stats and a desktop clock. Free, no account.">
+<meta property="og:description" content="A free to-do list in the corner of your Windows 11 or 10 desktop: reminders, repeating tasks, a focus timer, statistics and a desktop clock. No account.">
 <meta property="og:url" content="https://szapiel104.github.io/deskling-site/">
 <meta property="og:image" content="https://szapiel104.github.io/deskling-site/img/og-en.png">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon-256.png">
-<link rel="stylesheet" href="style.css?v=617db99c">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Deskling",
-  "description": "A to-do list that sits in the corner of your Windows desktop and starts with Windows. Reminders, repeating tasks, a focus timer, time stats and desktop widgets.",
-  "applicationCategory": "ProductivityApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "url": "https://szapiel104.github.io/deskling-site/",
-  "downloadUrl": "https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us",
-  "image": "https://szapiel104.github.io/deskling-site/img/icon-256.png",
-  "screenshot": "https://szapiel104.github.io/deskling-site/img/en-tasks-light.png",
-  "featureList": [
-    "Several task lists in one view",
-    "Reminders with Windows notifications",
-    "Tasks that repeat daily, weekly or monthly",
-    "Today view and search across all lists",
-    "Focus timer and time statistics",
-    "Desktop clock, quick links and countdown",
-    "Trash that keeps deleted tasks for 30 days",
-    "Full keyboard control"
-  ],
-  "inLanguage": ["en", "pl"],
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "publisher": { "@type": "Organization", "name": "SuroCrave", "email": "szapiel104@gmail.com" }
-}
-</script>
+<link rel="stylesheet" href="style.css?v=365b83ea">
+<script>document.documentElement.classList.add("js")</script>
+<script src="site.js?v=493563e7" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Deskling","description":"A free to-do list in the corner of your Windows 11 or 10 desktop: reminders, repeating tasks, a focus timer, statistics and a desktop clock. No account.","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10, Windows 11","url":"https://szapiel104.github.io/deskling-site/","downloadUrl":"https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us","image":"https://szapiel104.github.io/deskling-site/img/icon-256.png","screenshot":"https://szapiel104.github.io/deskling-site/img/en-tasks-light.png","featureList":["Work, home and shopping, one below another. Fold away what you don't need right now.","A Windows notification right on time, and tasks that come back daily, weekly or monthly.","One round on one task, then a break. Statistics show where the week went.","A clock, quick links and a day countdown, with a calendar and sticky notes on the way.","Below your windows, normal or on top. Light or dark, with text up to 200%."],"inLanguage":["pl","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"SuroCrave","email":"szapiel104@gmail.com"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Deskling home">
+    <a class="brand" href="./" aria-label="Deskling, home page">
       <svg class="mark" viewBox="0 0 88 92" aria-hidden="true"><path d="M7 0h29c17 0 33 10 41 27H0V7a7 7 0 0 1 7-7z"/><path d="M0 32.5h79.5a46 46 0 0 1 0 27H0z"/><path d="M0 65h77c-8 17-24 27-41 27H7a7 7 0 0 1-7-7z"/></svg>
       Deskling
     </a>
-    <nav aria-label="Main">
-      <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#widgets">Widgets</a>
-      <a class="hide-sm" href="#faq">FAQ</a>
-      <a class="hide-sm" href="changelog.html">What's new</a>
-      <a href="pl/" hreflang="pl" lang="pl">Polski</a>
-      <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us">Get it free</a>
+    <nav id="menu" aria-label="Main">
+      <div class="drop">
+        <button type="button" aria-expanded="false" aria-controls="menu-features">Features<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.500 3.500 3.500-3.500"/></svg></button>
+        <div id="menu-features"><a href="lists.html">Task lists</a><a href="reminders.html">Reminders</a><a href="focus-timer.html">Focus timer and stats</a><a href="widgets.html">Desktop widgets</a><a href="top-bar.html">Bar at the top</a><a href="look.html">Window and look</a><a href="shortcuts.html">Keyboard shortcuts</a></div>
+      </div>
+      <a href="guide.html">Guide</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+      <a href="changelog.html">What's new</a>
     </nav>
+    <div class="flags" role="group" aria-label="Language"><a href="pl/" hreflang="pl" lang="pl" aria-label="Polski"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d4213d" d="M0 10h30v10H0z"/></svg></a><a href="./" hreflang="en" lang="en" aria-label="English" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.5" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
+    <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free<span class="sr"> (opens in a new tab)</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <main id="main">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>A to-do list that lives on your Windows desktop</h1>
-        <p class="lead">Deskling starts with Windows and settles into the corner of your screen. Type a task, press Enter, get back to work. It reminds you when things are due, tracks your focus time and never gets buried under other windows.</p>
-        <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us">Get it free from Microsoft Store</a>
-        <p class="facts">Free · Windows 11 and 10 · No account, no sign-in</p>
+  <div class="hero" data-time="0" role="region" aria-roledescription="carousel" aria-label="A day with Deskling">
+    <div class="scene" aria-hidden="true">
+      <div class="layer sun" data-speed="0.55"><i></i></div>
+      <svg class="layer far" data-speed="0.4" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 400V210c150-70 260-90 410-40s240 60 400-20 270-110 430-50 240 70 360 20v280z"/></svg>
+      <svg class="layer mid" data-speed="0.25" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 400V250c180 40 300 10 460-50s290-40 450 30 300 60 420 10 180-50 270-30v190z"/></svg>
+      <svg class="layer near" data-speed="0.1" viewBox="0 0 1600 400" preserveAspectRatio="none"><path d="M0 400V320c220-60 420-40 640 0s420 40 620-10 240-40 340-20v110z"/></svg>
+    </div>
+    <div class="slides" aria-live="off">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 5: Morning: the list">
+        <div class="wrap">
+          <div class="say">
+            <h1>A to-do list that lives on your Windows desktop</h1>
+            <p>You turn on the computer and the list is already in its corner. Type a task, press Enter, get back to work.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a></div>
+            <p class="facts">Free · Windows 11 and 10 · No account, no sign-in</p>
+          </div>
+          <div class="stage n1">
+            <div class="win w1" data-depth="1"><img src="img/en-tasks-light.png" width="320" height="480" alt="Deskling with the Work list" fetchpriority="high"></div>
+          </div>
+        </div>
       </div>
-      <div class="desk" role="img" aria-label="A Windows desktop with the Deskling task list in the top right corner">
-        <img class="win" src="img/en-tasks-light.png" width="320" height="480" alt="">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 5: Before noon: reminders" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>At nine it reminds you about the invoice</h2>
+            <p>Give a task a day and a time. Windows shows a notification, even when the window is hidden.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a><a class="btn ghost" href="reminders.html">How reminders work</a></div>
+            <p class="facts">Free · Windows 11 and 10 · No account, no sign-in</p>
+          </div>
+          <div class="stage n2">
+            <div class="win w1" data-depth="1"><img src="img/en-reminder.png" width="320" height="480" alt="Setting a reminder" loading="lazy"></div><div class="win w2" data-depth="2"><img src="img/en-today.png" width="320" height="480" alt="The Today view" loading="lazy"></div>
+          </div>
+        </div>
       </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 5: Afternoon: the timer" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>Twenty-five minutes for one thing</h2>
+            <p>Pick a task and start the timer. Later, statistics show where your week went.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a><a class="btn ghost" href="focus-timer.html">See the timer</a></div>
+            <p class="facts">Free · Windows 11 and 10 · No account, no sign-in</p>
+          </div>
+          <div class="stage n2">
+            <div class="win w1" data-depth="1"><img src="img/en-focus.png" width="240" height="330" alt="Focus timer with 14:32 left" loading="lazy"></div><div class="win w2" data-depth="2"><img src="img/en-stats.png" width="320" height="480" alt="This week's statistics" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 5: Evening: widgets" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>A clock, your links and days to the holiday</h2>
+            <p>Small windows next to your list. Put them where you like, and they are still there after a restart.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a><a class="btn ghost" href="widgets.html">See the widgets</a></div>
+            <p class="facts">Free · Windows 11 and 10 · No account, no sign-in</p>
+          </div>
+          <div class="stage n3">
+            <div class="win w1" data-depth="1"><img src="img/en-clock-digital.png" width="200" height="200" alt="Digital clock with the date" loading="lazy"></div><div class="win w2" data-depth="2"><img src="img/en-countdown.png" width="240" height="220" alt="Day countdown" loading="lazy"></div><div class="win w3" data-depth="3"><img src="img/en-links.png" width="280" height="240" alt="Quick links" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 5: Night: the bar" hidden>
+        <div class="wrap">
+          <div class="say">
+            <h2>Or keep the desktop clear</h2>
+            <p>From the next version it all fits on a bar at the top of the screen. Click an icon and its window slides out.</p>
+            <div class="go"><a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a><a class="btn ghost" href="top-bar.html">See the bar</a></div>
+            <p class="facts">Free · Windows 11 and 10 · No account, no sign-in</p>
+          </div>
+          <div class="stage n1 with-bar">
+            <img class="strip" src="img/en-topbar.png" width="1100" height="32" alt="" loading="lazy"><div class="win w1" data-depth="1"><img src="img/en-calendar.png" width="290" height="430" alt="The calendar open below the bar" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls wrap" hidden>
+      <button type="button" class="round" data-go="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+      <div class="dots"><button type="button" data-slide="0" aria-label="Morning: the list" aria-current="true"></button><button type="button" data-slide="1" aria-label="Before noon: reminders"></button><button type="button" data-slide="2" aria-label="Afternoon: the timer"></button><button type="button" data-slide="3" aria-label="Evening: widgets"></button><button type="button" data-slide="4" aria-label="Night: the bar"></button></div>
+      <button type="button" class="round" data-go="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+      <button type="button" class="round play" data-play="Play the slides" data-pause="Pause the slides" aria-label="Pause the slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M9 6v12M15 6v12"/><path class="p2" d="M9 6l9 6-9 6z"/></svg></button>
     </div>
   </div>
 
-  <section id="features">
-    <div class="wrap split">
-      <div class="prose">
-        <h2>Always in the same corner</h2>
-        <p>Most to-do lists live in a browser tab or in a window you have to hunt for first. Deskling starts with Windows and goes straight to the top right corner of your main monitor, next to the taskbar wherever you keep it.</p>
-        <p>Drag the window and it remembers the spot and the size. With two monitors it keeps a separate position for each setup, and when you unplug the second screen it comes back into view instead of getting lost off screen.</p>
-        <h3>On the desktop, normal or on top</h3>
-        <ul class="plain">
-          <li><strong>On the desktop.</strong> Below your other windows, like part of the wallpaper.</li>
-          <li><strong>Normal.</strong> It behaves like any other window.</li>
-          <li><strong>Always on top.</strong> You see it above everything you open.</li>
-        </ul>
-        <p>A button in the title bar switches the small corner window to a big one with your lists side by side. Click it again and the small window returns exactly where it was.</p>
-      </div>
-      <img class="shot" src="img/en-layers.png" width="320" height="480" loading="lazy"
-           alt="Deskling window menu: on the desktop, normal or always on top, text size and desktop widgets">
-    </div>
-  </section>
-
-  <section class="alt" id="lists">
+  <section>
     <div class="wrap">
-      <div class="prose">
-        <h2>All your lists at once, each in its own card</h2>
-        <p>Work, home, groceries and projects stack one under another. Each list gets its own card with a "2 of 6 done" counter and can have an emoji icon. Fold away a list you don't need right now with one click.</p>
-        <p>Drag tasks with the mouse, even from one list to another. Completed tasks sink to the bottom. The broom next to the counter clears one list, the one in the title bar clears them all, and Ctrl+Z brings everything back.</p>
-      </div>
-      <img class="wide" src="img/en-big.png" width="760" height="420" loading="lazy"
-           alt="Deskling in the big window with the Work list: an overdue task, one due tomorrow and a weekly task">
-    </div>
-  </section>
-
-  <section id="reminders">
-    <div class="wrap split flip">
-      <div class="prose">
-        <h2>Reminders that show up on time</h2>
-        <p>Click the clock on a task or press F4, then pick a day and a time. Windows shows a notification right on time, even when the Deskling window is tucked away in the tray. If your PC was off, the reminder arrives once it starts.</p>
-        <p>Quick buttons set "in an hour", "tomorrow morning" or "in a week". Overdue tasks get a red mark and the word "Overdue", so they don't blend in with the rest.</p>
-        <h3>Tasks that come back on their own</h3>
-        <p>A report every Friday, invoices every month, watering the plants every week. Tick the task off and the next one is already waiting with a new date. Untick it and the next one goes away again.</p>
-      </div>
-      <img class="shot" src="img/en-reminder.png" width="320" height="480" loading="lazy"
-           alt="Reminder popup: In an hour, Tomorrow morning and In a week buttons, day and time fields and a repeat option">
-    </div>
-  </section>
-
-  <section class="alt" id="today">
-    <div class="wrap split">
-      <div class="prose">
-        <h2>What's on today, from every list</h2>
-        <p>The "Today" switch above your lists shows only overdue tasks and the ones due today. Add any other task to it by clicking the little sun on its row.</p>
-        <p>The magnifier or Ctrl+F searches all lists at once, folded ones included. Accents don't matter, so "cafe" also finds "café".</p>
-      </div>
-      <div class="pair">
-        <img class="shot" src="img/en-today.png" width="320" height="480" loading="lazy" alt="Today view: an overdue task and two tasks marked with a sun from the Work and Home lists">
-        <img class="shot" src="img/en-search.png" width="320" height="480" loading="lazy" alt="Search: typing invo leaves the task Invoice the client">
+      <h2>What it does</h2>
+      <p class="lead">Deskling began as a to-do list in the corner of the screen. Today it comes with a few more tools, and you switch on only the ones you need.</p>
+      <div class="tiles">
+        <a class="tile t-lists" href="lists.html">
+          <span class="pic"><img src="img/en-big.png" width="760" height="420" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Task lists</strong><span>Work, home and shopping, one below another. Fold away what you don't need right now.</span></span>
+        </a>
+        <a class="tile t-reminders" href="reminders.html">
+          <span class="pic"><img src="img/en-reminder.png" width="320" height="480" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Reminders</strong><span>A Windows notification right on time, and tasks that come back daily, weekly or monthly.</span></span>
+        </a>
+        <a class="tile t-focus" href="focus-timer.html">
+          <span class="pic"><img src="img/en-focus.png" width="240" height="330" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Focus timer and stats</strong><span>One round on one task, then a break. Statistics show where the week went.</span></span>
+        </a>
+        <a class="tile t-widgets" href="widgets.html">
+          <span class="pic"><img src="img/en-countdown.png" width="240" height="220" loading="lazy" alt=""><img src="img/en-clock.png" width="200" height="200" loading="lazy" alt=""><img src="img/en-note.png" width="240" height="220" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Desktop widgets</strong><span>A clock, quick links and a day countdown, with a calendar and sticky notes on the way.</span></span>
+        </a>
+        <a class="tile t-bar" href="top-bar.html">
+          <span class="pic"><img src="img/en-link-groups.png" width="280" height="330" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Bar at the top</strong><em>From the next version</em><span>Shortcuts in groups on the left; list, calendar and timer on the right. The desktop stays clear.</span></span>
+        </a>
+        <a class="tile t-window" href="look.html">
+          <span class="pic"><img src="img/en-tasks-dark.png" width="320" height="480" loading="lazy" alt=""></span>
+          <span class="txt"><strong>Window and look</strong><span>Below your windows, normal or on top. Light or dark, with text up to 200%.</span></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="focus">
-    <div class="wrap split flip">
-      <div class="prose">
-        <h2>Focus timer and time stats</h2>
-        <p>Pick a task from your list and start the timer. Work for 15, 25, 45 or 60 minutes, then take a 5, 10 or 15 minute break. A Windows notification and a short sound mark the end of each round, and a counter shows how many rounds you've done today.</p>
-        <p>The timer has three faces: a ring, ticks or plain digits. It sits in its own small window that can stay on top while you work in other apps.</p>
-        <h3>See where your time really goes</h3>
-        <p>Every round goes into your stats. You get the total for today, this week and this month, a day-by-day chart and the tasks and lists you spent the most time on.</p>
-      </div>
-      <div class="pair">
-        <img class="shot widget" src="img/en-focus.png" width="240" height="330" loading="lazy" alt="Focus timer: 14:32 left on Prepare slides for Monday, 2 rounds today">
-        <img class="shot" src="img/en-stats.png" width="320" height="480" loading="lazy" alt="Weekly stats: 7 hours 30 minutes, 18 focus rounds and a day-by-day chart">
-      </div>
+  <section class="alt">
+    <div class="wrap two">
+      <div><h2>Microsoft is closing To Do</h2><p>The To Do apps stop working on 30 June 2027. There is time to take your lists out calmly and decide where they go.</p><p><a class="btn quiet" href="microsoft-to-do.html">How to move your tasks</a></p></div>
+      <div><h2>Your tasks stay on your PC</h2><p>There is no account to set up and no cloud to send tasks to. Your list is a file on your own disk and works without the internet.</p><p><a class="btn quiet" href="privacy.html">Privacy policy</a></p></div>
     </div>
   </section>
 
-  <section class="alt" id="widgets">
+  <section class="see">
     <div class="wrap">
-      <div class="prose">
-        <h2>Desktop widgets</h2>
-        <p>Next to your task list you can put small windows that help you work. Turn each one on in the "Desktop widgets" menu, drag it anywhere on the screen and use the pin to keep it below your windows or always on top.</p>
-      </div>
-      <div class="gallery">
-        <figure>
-          <img src="img/en-clock.png" width="200" height="200" loading="lazy" alt="Desktop clock with a classic face">
-          <figcaption><strong>Clock.</strong> Three faces: classic, ticks or digital with the date.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/en-links.png" width="280" height="240" loading="lazy" alt="Quick links: Mail, Projects, Invoices 2026 and Calendar">
-          <figcaption><strong>Quick links.</strong> Websites, apps, files and folders one click away, with their Windows icons.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/en-countdown.png" width="240" height="220" loading="lazy" alt="Countdown: Weekly report in 3 days, Anna's birthday in 5 days, Holiday in 12 days">
-          <figcaption><strong>Countdown.</strong> "Holiday in 12 days", or the days left until a task from your list is due.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/en-clock-digital.png" width="200" height="200" loading="lazy" alt="Digital clock with the date in dark mode">
-          <figcaption><strong>Light or dark.</strong> Widgets follow the theme and accent colour you set in Deskling.</figcaption>
-        </figure>
-      </div>
+      <h2>Find out more</h2>
+      <ul class="more"><li><a href="shortcuts.html"><strong>Keyboard shortcuts</strong><span>Win + Alt + T from anywhere, plus F2, F4, Delete and the arrows.</span></a></li><li><a href="compare.html"><strong>Comparison</strong><span>How it differs from Microsoft To Do and Sticky Notes, and when to pick something else.</span></a></li><li><a href="guide.html"><strong>Guide</strong><span>Every feature explained in plain words, one by one.</span></a></li><li><a href="pricing.html"><strong>Pricing</strong><span>Everything is free in the beta. See what stays free later.</span></a></li><li><a href="faq.html"><strong>FAQ</strong><span>Common questions, and what to do when something doesn't work.</span></a></li><li><a href="changelog.html"><strong>What's new</strong><span>Every change since the first version, and what we are working on now.</span></a></li></ul>
     </div>
   </section>
-
-  <section id="new">
-    <div class="wrap">
-      <div class="prose">
-        <p class="soon">Next version, coming soon to Microsoft Store</p>
-        <h2>A bar at the top, a calendar and sticky notes</h2>
-        <p>If you like a clean desktop, switch on the bar at the top of the screen in settings. Click an icon and your list, calendar or timer slides out. Click elsewhere and it is gone. The bar has its own space, so other apps start right below it.</p>
-        <p>Your quick links sit on the left. The bar takes its colour from the Windows taskbar or from a palette, and it can be see-through.</p>
-      </div>
-      <div class="dropdown" role="img" aria-label="The bar at the top of the screen with quick links on the left and icons on the right, and the calendar open below it">
-        <img src="img/en-topbar.png" width="1100" height="32" loading="lazy" alt="">
-        <img src="img/en-calendar.png" width="290" height="430" loading="lazy" alt="">
-      </div>
-      <div class="fresh">
-        <figure>
-          <img src="img/en-calendar-year.png" width="290" height="430" loading="lazy" alt="Deskling calendar showing the whole year">
-          <figcaption><strong>Calendar.</strong> Due dates and countdowns by day, month or year. Add, tick off and edit tasks without opening the list.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/en-note.png" width="240" height="220" loading="lazy" alt="A yellow sticky note with a packing list">
-          <figcaption><strong>Sticky notes.</strong> Type and it saves itself. Five colours, any spot, and a pin to keep it on top.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/en-priority.png" width="320" height="480" loading="lazy" alt="The Work list with coloured priority flags on tasks">
-          <figcaption><strong>Task priority.</strong> Urgent, Important or Someday, also with keys 1, 2 and 3. Sort a list with the most urgent first.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/en-colors.png" width="320" height="480" loading="lazy" alt="Settings: theme and the leading colour palette">
-          <figcaption><strong>Your colour.</strong> Take the leading colour from Windows, a palette or anywhere else. If it is too pale, Deskling darkens it so text stays readable.</figcaption>
-        </figure>
-      </div>
-      <p class="note"><a href="changelog.html">See every change since the first version</a></p>
-    </div>
-  </section>
-
-  <section class="alt" id="keyboard">
-    <div class="wrap">
-      <h2>Made for the keyboard</h2>
-      <p class="prose">Your hands are already on the keyboard, so every action has a key. The mouse is optional.</p>
-      <dl class="keys">
-        <div><dt>Show Deskling from anywhere</dt><dd><kbd>Win</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd></dd></div>
-        <div><dt>Add a task</dt><dd><kbd>Enter</kbd></dd></div>
-        <div><dt>Tick a task off</dt><dd><kbd>Space</kbd></dd></div>
-        <div><dt>Edit a task</dt><dd><kbd>F2</kbd></dd></div>
-        <div><dt>Set a reminder</dt><dd><kbd>F4</kbd></dd></div>
-        <div><dt>Delete a task</dt><dd><kbd>Delete</kbd></dd></div>
-        <div><dt>Undo</dt><dd><kbd>Ctrl</kbd> + <kbd>Z</kbd></dd></div>
-        <div><dt>Move up or down</dt><dd><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></dd></div>
-        <div><dt>Search all lists</dt><dd><kbd>Ctrl</kbd> + <kbd>F</kbd></dd></div>
-        <div><dt>Bigger or smaller text</dt><dd><kbd>Ctrl</kbd> + <kbd>+</kbd> <kbd>−</kbd></dd></div>
-      </dl>
-      <p class="note">You can change the shortcut that brings Deskling up in settings. If another app already uses the combination, Deskling tells you straight away.</p>
-    </div>
-  </section>
-
-  <section id="look">
-    <div class="wrap split">
-      <div class="prose">
-        <h2>Looks like Windows, works your way</h2>
-        <p>Deskling takes the light or dark theme, the accent colour and the language from Windows. You can change each of them under the gear icon.</p>
-        <ul class="plain">
-          <li><strong>Text size</strong> from 85 to 200%, with plus and minus or Ctrl and the mouse wheel.</li>
-          <li><strong>Dictation.</strong> The microphone next to "Add a task" starts Windows dictation, and you choose the microphone in Deskling's settings.</li>
-          <li><strong>Emoji</strong> in tasks and as list icons, from the Windows emoji panel.</li>
-          <li><strong>Background opacity</strong> from 70 to 100%, and a window that folds down to its title bar.</li>
-        </ul>
-      </div>
-      <div class="pair">
-        <img class="shot" src="img/en-tasks-dark.png" width="320" height="480" loading="lazy" alt="Deskling in dark mode">
-        <img class="shot" src="img/en-settings.png" width="320" height="480" loading="lazy" alt="Deskling settings: theme, text size and background opacity">
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="trash">
-    <div class="wrap split flip">
-      <div class="prose">
-        <h2>Deleted a task? Get it back</h2>
-        <p>Undo a slip with Ctrl+Z or the "Undo" bar that stays for 5 seconds. Older deleted tasks wait in the trash for 30 days, grouped by the list they came from, and go back to their place in one click.</p>
-        <p>You can also save all your lists to a file and load them back, for example before reinstalling Windows. Importing adds the lists to the ones you have instead of replacing them.</p>
-      </div>
-      <img class="shot" src="img/en-trash.png" width="320" height="480" loading="lazy"
-           alt="Trash with tasks grouped under the Work and Home lists and how many days are left before each is gone">
-    </div>
-  </section>
-
-  <section id="privacy">
-    <div class="wrap prose">
-      <h2>Your tasks stay on your PC</h2>
-      <p>Deskling has no account, no cloud and no tracking, and it sends nothing over the internet. Every change is saved straight away to a file in the app's folder on your PC, so your list survives a restart.</p>
-      <p><a href="privacy.html">Read the privacy policy</a></p>
-    </div>
-  </section>
-
-  <section class="alt" id="price">
-    <div class="wrap prose">
-      <h2>Free, with everything unlocked during the beta</h2>
-      <p>Deskling is free in Microsoft Store, with no ads. Later we'll add Deskling Pro, a small yearly subscription that costs about as much as one coffee.</p>
-      <p>While Deskling is in beta, every feature is open to everyone, including the ones that will later be part of Pro: multiple lists, reminders, repeating tasks, the focus timer and desktop widgets. Once Pro arrives, the basics stay free: adding, ticking off, editing and ordering tasks, light and dark themes and starting with Windows.</p>
-    </div>
-  </section>
-
-  <section id="roadmap">
-    <div class="wrap">
-      <h2>What's next</h2>
-      <p class="prose">Deskling is the first of a family of small desktop tools that live in one app. New things arrive through Store updates every week or two.</p>
-      <div class="road">
-        <div><h3>Next version</h3><p>A bar at the top of the screen, a calendar, sticky notes and task priority. We are working on it now.</p></div>
-        <div><h3>More desklings</h3><p>More small work windows in the same app, sharing the same settings.</p></div>
-        <div><h3>Deskling Pro</h3><p>One subscription for every current and future deskling, bought through Microsoft Store.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt" id="faq">
-    <div class="wrap prose">
-      <h2>Questions people ask</h2>
-      <details>
-        <summary>Is Deskling really free?</summary>
-        <p>Yes. You get it from Microsoft Store at no cost, with no ads and no trial that runs out. During the beta even the features planned for Pro are open.</p>
-      </details>
-      <details>
-        <summary>Which Windows does it run on?</summary>
-        <p>Windows 11 and Windows 10 (version 1903 or later), on 64-bit PCs.</p>
-      </details>
-      <details>
-        <summary>How is it different from Sticky Notes?</summary>
-        <p>Sticky Notes is for free-form notes. Deskling is built for tasks: every line has a box to tick, a task can have a due date with a notification and can repeat, and the focus timer counts the time you spend on it. Your list always sits in the same spot on the screen.</p>
-      </details>
-      <details>
-        <summary>Do reminders work when the window is closed?</summary>
-        <p>Yes, as long as Deskling runs in the background. The X in the title bar hides the window in the tray next to the clock, and reminders and the timer keep going. To quit completely, use the tray icon's menu.</p>
-      </details>
-      <details>
-        <summary>Do I need the internet or an account?</summary>
-        <p>No. Deskling works fully offline and never asks you to sign in.</p>
-      </details>
-      <details>
-        <summary>Can I bring my tasks from Microsoft To Do?</summary>
-        <p>Yes, from the next version. Deskling loads a JSON or CSV file with your lists, dates, stars and steps.</p>
-      </details>
-      <details>
-        <summary>How do I stop it from starting with Windows?</summary>
-        <p>In Deskling's settings, under "General", there is a "Start with Windows" switch. It shows the real state, so it matches what you see on the Startup apps tab in Task Manager.</p>
-      </details>
-      <details>
-        <summary>Where are my tasks stored?</summary>
-        <p>In the app's data folder in your Windows profile. Uninstalling Deskling removes that folder too, so save your lists to a file from the "More" menu before you reinstall.</p>
-      </details>
-      <details>
-        <summary>How do I get the latest version?</summary>
-        <p>Microsoft Store updates Deskling for you. The bottom of settings shows the version number and whether it came from the Store. The <a href="changelog.html">What's new</a> page lists every change.</p>
-      </details>
-      <details>
-        <summary>Who makes Deskling?</summary>
-        <p>SuroCrave, a small independent publisher from Poland. Questions, bug reports and ideas are welcome at <a href="mailto:szapiel104@gmail.com">szapiel104@gmail.com</a>.</p>
-      </details>
-    </div>
-  </section>
-
   <section class="cta">
     <div class="wrap">
       <h2>Put your tasks where you can see them</h2>
       <p class="lead">Free from Microsoft Store, ready in a minute.</p>
-      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us">Get it free from Microsoft Store</a>
+      <a class="btn" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free from Microsoft Store<span class="sr"> (opens in a new tab)</span></a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 SuroCrave, Michał Szapiel</span>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="changelog.html">What's new</a>
-    <a href="mailto:szapiel104@gmail.com">Contact</a>
-    <a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us">Deskling in Microsoft Store</a>
-    <a href="pl/" hreflang="pl" lang="pl">Wersja polska</a>
-    <p class="marks">Microsoft and Windows are trademarks of the Microsoft group of companies. Deskling is not affiliated with it.</p>
+    <div class="foot">
+      <div><h2>Features</h2><ul><li><a href="lists.html">Task lists</a></li><li><a href="reminders.html">Reminders</a></li><li><a href="focus-timer.html">Focus timer and stats</a></li><li><a href="widgets.html">Desktop widgets</a></li><li><a href="top-bar.html">Bar at the top</a></li><li><a href="look.html">Window and look</a></li><li><a href="shortcuts.html">Keyboard shortcuts</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="guide.html">Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="microsoft-to-do.html">Moving from Microsoft To Do</a></li><li><a href="compare.html">Comparison</a></li><li><a href="mailto:szapiel104@gmail.com">Contact</a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="changelog.html">What's new</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Deskling in Microsoft Store<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
+    </div>
+    <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows and Outlook are trademarks of the Microsoft group of companies. Deskling is not affiliated with it.</p></div>
   </div>
 </footer>
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></a>
+<div class="cookies" role="region" aria-label="About cookies" hidden>
+  <p>This site uses no cookies and tracks nobody. We only remember that you closed this note. <a href="privacy.html">Privacy</a></p>
+  <button type="button" class="btn btn-small">Got it</button>
+</div>
 </body>
 </html>
