@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#2f5d50">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon-256.png">
-<link rel="stylesheet" href="v/style.162b1c32.css">
+<link rel="stylesheet" href="v/style.faefd501.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="v/site.2c44d6d4.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Deskling","item":"https://szapiel104.github.io/deskling-site/"},{"@type":"ListItem","position":2,"name":"What's new","item":"https://szapiel104.github.io/deskling-site/changelog.html"}]}]}</script>
@@ -58,6 +58,7 @@
       <a href="pricing.html">Pricing</a>
       <a href="faq.html">FAQ</a>
       <a href="changelog.html" aria-current="page">What's new</a>
+      <a href="in-progress.html">In progress</a>
     </nav>
     <div class="flags" role="group" aria-label="Language"><a href="pl/co-nowego.html" hreflang="pl" lang="pl" aria-label="Polski"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d4213d" d="M0 10h30v10H0z"/></svg></a><a href="changelog.html" hreflang="en" lang="en" aria-label="English" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.5" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg></a></div>
     <a class="btn btn-small" href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Get it free<span class="sr"> (opens in a new tab)</span></a>
@@ -75,41 +76,56 @@
   </div>
   <section>
   <div class="wrap releases">
-    <nav class="jump" aria-label="Versions"><a href="#next">Next version</a><a href="#v0.4.1">0.4.1</a><a href="#v0.4.0">0.4.0</a><a href="#v0.3.0">0.3.0</a><a href="#v0.2.0">0.2.0</a><a href="#v0.1.0">0.1.0</a></nav>
+    <nav class="jump" aria-label="Versions"><a href="#next">Next version</a><a href="#v0.5.0">0.5.0</a><a href="#v0.4.1">0.4.1</a><a href="#v0.4.0">0.4.0</a><a href="#v0.3.0">0.3.0</a><a href="#v0.2.0">0.2.0</a><a href="#v0.1.0">0.1.0</a></nav>
     <article class="release" id="next">
       <header><h2>Next version</h2><p>In the works, not in Microsoft Store yet</p></header>
       <div>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Windows of other programs, such as NVIDIA App, no longer open with their top hidden under the bar.</li>
+          <li>Windows updates: drivers Windows does not install by itself are listed as optional.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="release" id="v0.5.0">
+      <header><h2>0.5.0</h2><p>Sent to Microsoft Store on <time datetime="2026-12-23">December 23, 2026</time>, waiting for approval</p></header>
+      <div>
+        <p>🎄 Merry Christmas! Under the tree:</p>
         <h3>New</h3>
         <ul>
-          <li>Quick search (Win+Alt+S): tasks, notes, links and programs in one field that also does sums.</li>
-          <li>Window zones: drag a window with Shift held and it fills the part of the screen you choose.</li>
-          <li>Brightness and contrast of your monitors, with sliders on the bar.</li>
+          <li>Quick search (Win+Alt+S): tasks, links and programs. It does sums too.</li>
+          <li>Window zones: hold Shift and a window fills the chosen part of the screen.</li>
+          <li>Ports: what is plugged in, which sockets are free, what to move.</li>
+          <li>Monitors: brightness, contrast, colours, input, sleep.</li>
           <li>The volume of every program, and a choice of speakers.</li>
           <li>Computer status on the bar: processor, memory and drives.</li>
-          <li>Drag quick links on the bar, also into another group.</li>
-          <li>“Find games” in the quick link settings: Steam, Epic, GOG and Windows.</li>
+          <li>Drag links on the bar, also between groups.</li>
+          <li>“Find games”: Steam, Epic, GOG and Windows.</li>
           <li>A welcome on the first start.</li>
-          <li>Health: reminders to drink water, rest your eyes, stand up and finish work.</li>
+          <li>Health: water, eyes, breaks and the end of work.</li>
           <li>A picture for every month in the calendar, new clock and timer looks.</li>
           <li>Mute the microphone or the sound with one click.</li>
-          <li>Windows updates on the bar: the list and an “Install” button.</li>
-          <li>Now playing: title, pause, previous and next track.</li>
+          <li>Windows updates: the list and “Install”.</li>
+          <li>Now playing: pause, change the track, open the player.</li>
           <li>Battery of Bluetooth headphones and mice.</li>
-          <li>Presentation mode: hides desktop icons and keeps the screen on.</li>
-          <li>Light or dark Windows with one click (Windows 11).</li>
-          <li>Bar icons stand in groups, and you can hide some.</li>
+          <li>Presentation mode: a clean desktop, the screen stays on.</li>
+          <li>Wallpaper and light or dark Windows from the bar.</li>
+          <li>Drag bar icons to reorder them, hide the rest.</li>
           <li>A cup on the bar keeps the computer awake.</li>
+          <li>A Christmas tree on the bar until 6 January.</li>
         </ul>
         <h3>Changed</h3>
         <ul>
           <li>Deskling starts faster and uses less of the computer.</li>
-          <li>The bar splits in half: links left, icons right, the rest under an arrow.</li>
+          <li>Links left, icons right, the rest under an arrow.</li>
           <li>A folded link group has an arrow and the number of links inside.</li>
-          <li>With the bar on, the widget settings have a “Turn the bar off” button.</li>
+          <li>Settings have a new, lighter look.</li>
         </ul>
         <h3>Fixed</h3>
         <ul>
-          <li>The list and statistics from the bar no longer jump when closed.</li>
+          <li>The list and statistics no longer jump when closed.</li>
+          <li>In light mode the bar matches the taskbar.</li>
+          <li>Maximized windows stay below the bar.</li>
         </ul>
       </div>
     </article>
@@ -260,7 +276,7 @@
     <div class="foot">
       <div><h2>Features</h2><ul><li><a href="lists.html">Task lists</a></li><li><a href="reminders.html">Reminders</a></li><li><a href="focus-timer.html">Focus timer and stats</a></li><li><a href="widgets.html">Desktop widgets</a></li><li><a href="top-bar.html">Bar at the top</a></li><li><a href="look.html">Window and look</a></li><li><a href="shortcuts.html">Keyboard shortcuts</a></li></ul></div>
       <div><h2>Help</h2><ul><li><a href="guide.html">Guide</a></li><li><a href="faq.html">FAQ</a></li><li><a href="microsoft-to-do.html">Moving from Microsoft To Do</a></li><li><a href="compare.html">Comparison</a></li><li><a href="mailto:szapiel104@gmail.com">Contact</a></li></ul></div>
-      <div><h2>Deskling</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="changelog.html">What's new</a></li><li><a href="ideas.html">Ideas and ratings</a></li><li><a href="privacy.html">Privacy</a></li><li><button type="button" class="ck-open">Cookie settings</button></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Deskling in Microsoft Store<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
+      <div><h2>Deskling</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="changelog.html">What's new</a></li><li><a href="in-progress.html">In progress</a></li><li><a href="ideas.html">Ideas and ratings</a></li><li><a href="privacy.html">Privacy</a></li><li><button type="button" class="ck-open">Cookie settings</button></li><li><a href="https://apps.microsoft.com/detail/9NLQ6BH7MB5H?hl=en-us" target="_blank" rel="noopener">Deskling in Microsoft Store<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
     </div>
     <div class="legal"><p>© 2026 SuroCrave, Michał Szapiel</p><p>Microsoft, Windows and Outlook are trademarks of the Microsoft group of companies. Deskling is not affiliated with it.</p></div>
   </div>
